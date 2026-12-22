@@ -3,7 +3,6 @@ import { ColorDot } from '../../components/ColorDot';
 import { GoodDetails } from '../../components/GoodDetails';
 import { PageHeader } from '../../components/PageHeader';
 import { SegmentedControl } from '../../components/SegmentedControl';
-import { useTooltip } from '../../components/Tooltip';
 import { YearSelect } from '../../components/YearSelect';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useChapterTotals } from '../../hooks/useTradeTotals';
@@ -25,43 +24,37 @@ import './CommoditiesPage.css';
 const SHOWN_ON_PHONES = 15;
 const PHONE = '(max-width: 900px)';
 
-/** The six kinds of goods with their totals, in the order of the HS chapters. */
+/** The six kinds of goods with their totals and chapter counts, in the order of the HS chapters. */
 function kindTotals(chapters) {
-  const totals = new Map(GOOD_KINDS.map((kind) => [kind.name, 0]));
+  const totals = new Map(GOOD_KINDS.map((kind) => [kind.name, { total: 0, chapterCount: 0 }]));
   for (const { key, total } of chapters) {
-    const { name } = kindOfGood(key);
-    totals.set(name, totals.get(name) + total);
+    const entry = totals.get(kindOfGood(key).name);
+    entry.total += total;
+    entry.chapterCount += 1;
   }
-  return GOOD_KINDS.map((kind) => ({ ...kind, total: totals.get(kind.name) }));
+  return GOOD_KINDS.map((kind) => ({ ...kind, ...totals.get(kind.name) }));
 }
 
-/** One bar split by kind of good. Clicking a part keeps only that kind in the list. */
-function KindStrip({ kinds, total, metric, kindName, onPick }) {
-  const tooltip = useTooltip();
+/** One card per kind of good: its share of the total, its amount and how many chapters it holds. */
+function KindCards({ kinds, total, metric, kindName }) {
   return (
-    <div className="kind-strip" role="group" aria-label="Kinds of goods">
-      {kinds
-        .filter((kind) => kind.total > 0)
-        .map((kind) => {
-          const share = kind.total / total;
-          const isDimmed = kindName && kindName !== kind.name;
-          return (
-            <button
-              key={kind.name}
-              type="button"
-              className={`kind-strip__part ${isDimmed ? 'kind-strip__part--dim' : ''}`}
-              style={{ flexGrow: share, background: kind.color }}
-              aria-pressed={kindName === kind.name}
-              aria-label={`${kind.name}: ${formatPercent(kind.total, total)}`}
-              onClick={() => onPick(kind.name)}
-              {...tooltip(
-                `${kind.name}: ${formatAmount(kind.total, metric)}, ${formatPercent(kind.total, total)}`,
-              )}
-            >
-              {share > 0.09 && <span>{formatPercent(kind.total, total)}</span>}
-            </button>
-          );
-        })}
+    <div className="kind-cards">
+      {kinds.map((kind) => (
+        <div
+          key={kind.name}
+          className={`kind-card ${kindName && kindName !== kind.name ? 'kind-card--dim' : ''}`}
+          style={{ '--kind-color': kind.color }}
+        >
+          <span className="kind-card__name">{kind.name}</span>
+          <b className="kind-card__share number">{formatPercent(kind.total, total)}</b>
+          <span className="kind-card__amount">
+            {formatAmount(kind.total, metric)}, {kind.chapterCount} chapters
+          </span>
+          <span className="kind-card__track">
+            <i style={{ width: `${total ? (kind.total / total) * 100 : 0}%` }} />
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -138,8 +131,8 @@ export function CommoditiesPage() {
   return (
     <main className="container page-view">
       <PageHeader title="Commodities">
-        Every HS2 chapter, largest first. The bar splits the total by kind of good: click a part to
-        keep only that kind. Pick a chapter to open it, then go on to HS4, HS6 and the final HS8 line.
+        Every HS2 chapter, largest first. The cards split the total by kind of good, and the buttons
+        under them keep only one kind in the list. Pick a chapter to open it, then go on to HS4, HS6 and the final HS8 line.
       </PageHeader>
       <div className="commodities__controls">
         <SegmentedControl
@@ -158,13 +151,7 @@ export function CommoditiesPage() {
       <h3 className="commodities__headline">{headline()}</h3>
 
       <div className="card goods-explorer" style={{ '--bar-color': COLORS[filters.direction] }}>
-        <KindStrip
-          kinds={kinds}
-          total={total}
-          metric={filters.metric}
-          kindName={kindName}
-          onPick={(name) => setKindName(kindName === name ? null : name)}
-        />
+        <KindCards kinds={kinds} total={total} metric={filters.metric} kindName={kindName} />
         <div className="kind-chips">
           {kinds.map((kind) => (
             <button
