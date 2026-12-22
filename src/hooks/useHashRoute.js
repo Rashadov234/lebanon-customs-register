@@ -4,7 +4,6 @@ export const PAGES = { REGISTER: 'register', TREND: 'trend', BARELY: 'barely' };
 export const SECTIONS = {
   PARTNERS: 'partners',
   MAP: 'map',
-  TIMELINE: 'timeline',
   GOODS: 'goods',
 };
 
@@ -13,7 +12,8 @@ export const SECTIONS = {
  * `visit` changes on every navigation, so that going to the same place twice still counts.
  */
 function readRoute(visit = 0) {
-  const target = window.location.hash.slice(1);
+  const hash = window.location.hash.slice(1);
+  const target = hash === 'timeline' ? PAGES.TREND : hash; // the timeline section moved there
   return {
     page: Object.values(PAGES).includes(target) ? target : null,
     section: Object.values(SECTIONS).includes(target) ? target : null,

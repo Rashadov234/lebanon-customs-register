@@ -5,6 +5,19 @@
   gap: 10px;
 }
 
+.trend__headline {
+  margin: 22px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.trend__summary {
+  margin-top: 6px;
+  color: var(--body);
+  font-weight: 600;
+}
+
 @media (max-width: 860px) {
   .trend__filters {
     grid-template-columns: 1fr 1fr;
@@ -14,5 +27,9 @@
 @media (max-width: 560px) {
   .trend__filters {
     grid-template-columns: 1fr;
+  }
+
+  .trend__headline {
+    font-size: 20px;
   }
 }

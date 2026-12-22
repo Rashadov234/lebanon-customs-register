@@ -43,9 +43,9 @@ src/
   main.jsx            starts the app
   App.jsx             chooses the page to show
   pages/
-    home/             hero, filter bar, and the Partners, Map, Timeline and Goods sections
+    home/             hero, filter bar, and the Partners, Map and Goods sections
     register/         The full register
-    trend/            Trace a trend
+    trend/            Trace a trend, with the year highlights
     barely/           Barely any trade
   components/         parts used on several pages: bar lists, year charts, search, side panel
   state/

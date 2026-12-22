@@ -29,22 +29,6 @@ const LINKS = [
     ),
   },
   {
-    section: SECTIONS.TIMELINE,
-    label: 'Timeline',
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      >
-        <path d="M4 18v-6M9 18V8M14 18v-8M19 18V4" />
-      </svg>
-    ),
-  },
-  {
     section: SECTIONS.GOODS,
     label: 'Goods',
     icon: (

@@ -5,7 +5,6 @@ import { HomeHero } from './HomeHero';
 import { MapSection } from './MapSection';
 import { PartnersSection } from './PartnersSection';
 import { SectionLinks } from './SectionLinks';
-import { TimelineSection } from './TimelineSection';
 
 export function HomePage() {
   const { isReady } = useCustomsData();
@@ -19,7 +18,6 @@ export function HomePage() {
           <div className="container">
             <PartnersSection />
             <MapSection />
-            <TimelineSection />
             <GoodsSection />
           </div>
         </>
