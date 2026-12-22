@@ -21,17 +21,17 @@
 .kind-cards {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .kind-card {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px 14px;
+  gap: 1px;
+  padding: 8px 11px 9px;
   border: 0.8px solid var(--line-strong);
-  border-top: 4px solid var(--kind-color);
-  border-radius: 12px;
+  border-top: 3px solid var(--kind-color);
+  border-radius: 10px;
   background: var(--tint);
   transition: opacity 0.25s;
 }
@@ -41,36 +41,23 @@
 }
 
 .kind-card__name {
-  min-height: 2.6em;
+  overflow: hidden;
   color: var(--body);
-  font-size: 13.5px;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: 600;
   line-height: 1.3;
 }
 
 .kind-card__share {
-  font-size: 28px;
+  font-size: 21px;
   line-height: 1.15;
 }
 
 .kind-card__amount {
   color: var(--muted);
-  font-size: 13px;
-}
-
-.kind-card__track {
-  height: 5px;
-  margin-top: 8px;
-  border-radius: 5px;
-  background: var(--line);
-}
-
-.kind-card__track i {
-  display: block;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--kind-color);
-  transition: width 0.7s var(--ease);
+  font-size: 12px;
 }
 
 .kind-chips {
@@ -264,7 +251,7 @@
   }
 
   .kind-card__share {
-    font-size: 23px;
+    font-size: 19px;
   }
 
   .chapter-row {

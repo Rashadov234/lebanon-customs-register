@@ -45,13 +45,12 @@ function KindCards({ kinds, total, metric, kindName }) {
           className={`kind-card ${kindName && kindName !== kind.name ? 'kind-card--dim' : ''}`}
           style={{ '--kind-color': kind.color }}
         >
-          <span className="kind-card__name">{kind.name}</span>
+          <span className="kind-card__name" title={kind.name}>
+            {kind.name}
+          </span>
           <b className="kind-card__share number">{formatPercent(kind.total, total)}</b>
           <span className="kind-card__amount">
             {formatAmount(kind.total, metric)}, {kind.chapterCount} chapters
-          </span>
-          <span className="kind-card__track">
-            <i style={{ width: `${total ? (kind.total / total) * 100 : 0}%` }} />
           </span>
         </div>
       ))}
