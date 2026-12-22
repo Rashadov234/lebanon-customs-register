@@ -1,0 +1,27 @@
+/* Colours and other values used across the site. Light only, by design. */
+:root {
+  color-scheme: light;
+
+  /* Text */
+  --ink: #1e3a5f;
+  --body: #475569;
+  --muted: #64748b;
+
+  /* Accent */
+  --accent: #0c9fc1;
+  --accent-deep: #0a7f9c;
+  --accent-gradient: linear-gradient(135deg, #0c9fc1, #5bb2c6);
+  --green: #57b384;
+
+  /* Surfaces and lines */
+  --soft: #e8f4f8;
+  --tint: #f8fbfc;
+  --line: #eef2f6;
+  --line-strong: #e3ebf1;
+  --field-border: #cfdbe4;
+
+  /* Elevation and motion */
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  --glow: 0 4px 12px rgb(12 159 193 / 0.14);
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}

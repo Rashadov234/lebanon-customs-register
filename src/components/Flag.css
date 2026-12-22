@@ -1,0 +1,11 @@
+.flag {
+  display: inline-block;
+  flex: none;
+  border-radius: 3px;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 0.8px rgb(16 24 40 / 0.12);
+}
+
+.flag--missing {
+  background: var(--line-strong);
+}

@@ -1,0 +1,41 @@
+.year-columns {
+  overflow-x: auto;
+}
+
+.year-columns svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+}
+
+/* A focused year shows its backdrop instead of an outline. */
+.year-columns g {
+  outline: none;
+}
+
+.year-columns__backdrop {
+  fill: transparent;
+  transition: fill 0.15s;
+}
+
+.year-columns g:hover > .year-columns__backdrop,
+.year-columns g:focus-visible > .year-columns__backdrop {
+  fill: #f2fafc;
+}
+
+.year-columns .year-columns__year--on > .year-columns__backdrop {
+  fill: var(--soft);
+}
+
+.year-columns text {
+  fill: var(--muted);
+  font-family: Cairo, sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.year-columns .year-columns__imports,
+.year-columns .year-columns__year--on text {
+  fill: var(--ink);
+  font-weight: 800;
+}

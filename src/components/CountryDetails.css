@@ -1,0 +1,20 @@
+.level-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.level-picker button {
+  min-height: 36px;
+  padding: 3px 13px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.level-picker .level-picker__option--on {
+  background: var(--ink);
+  color: #fff;
+}

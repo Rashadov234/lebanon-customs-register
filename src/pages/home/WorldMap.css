@@ -1,0 +1,65 @@
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  border-radius: 12px;
+  background: #fbfdfe;
+}
+
+.world-map__shape {
+  stroke: #fff;
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.35s;
+}
+
+.world-map__shape--clickable {
+  cursor: pointer;
+}
+
+.world-map__shape--clickable:hover {
+  filter: brightness(0.93);
+}
+
+.world-map__shape--selected {
+  stroke: var(--ink);
+  stroke-width: 1.2px;
+}
+
+.world-map__route,
+.world-map__marker {
+  pointer-events: none;
+}
+
+.world-map__route path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  animation: draw-route 0.8s var(--ease);
+}
+
+.world-map__route circle {
+  fill: var(--ink);
+}
+
+.world-map__marker text {
+  fill: var(--ink);
+  font-family: Cairo, sans-serif;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-linejoin: round;
+}
+
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

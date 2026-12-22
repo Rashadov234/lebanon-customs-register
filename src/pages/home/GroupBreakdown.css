@@ -1,0 +1,4 @@
+.group-breakdown {
+  margin-top: 14px;
+  animation: rise 0.4s var(--ease);
+}

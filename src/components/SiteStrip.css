@@ -1,0 +1,17 @@
+.site-strip {
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-strip .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+.site-strip a {
+  color: #fff;
+}

@@ -1,0 +1,90 @@
+.goods-tiles {
+  --fill: linear-gradient(rgb(12 159 193 / 0.1), rgb(12 159 193 / 0.22));
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  grid-auto-rows: 102px;
+  gap: 12px;
+}
+
+.goods-tiles--exports {
+  --fill: linear-gradient(rgb(87 179 132 / 0.12), rgb(87 179 132 / 0.28));
+}
+
+.goods-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 12px 15px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  line-height: 1.25;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.goods-tile:hover {
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.goods-tile--largest {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+
+.goods-tile--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.goods-tile--medium {
+  grid-column: span 2;
+}
+
+.goods-tile > b,
+.goods-tile__total {
+  position: relative; /* above the fill */
+}
+
+.goods-tile > b {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.goods-tile__fill {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--fill);
+  transition: height 0.8s var(--ease);
+}
+
+.goods-tile__total {
+  align-self: flex-end;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .goods-tiles {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 96px;
+    gap: 8px;
+  }
+
+  .goods-tile {
+    padding: 10px 12px;
+  }
+
+  .goods-tile--largest,
+  .goods-tile--large,
+  .goods-tile--medium {
+    grid-column: span 2;
+  }
+}

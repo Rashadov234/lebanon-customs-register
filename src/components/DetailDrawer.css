@@ -1,0 +1,31 @@
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(30 58 95 / 0.32);
+  animation: drawer-fade 0.25s;
+}
+
+.drawer aside {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(500px, 100%);
+  overflow: auto;
+  padding: 22px 22px 34px;
+  background: #fff;
+  box-shadow: -10px 0 40px rgb(16 24 40 / 0.14);
+  animation: drawer-slide 0.4s var(--ease);
+}
+
+@keyframes drawer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-slide {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}

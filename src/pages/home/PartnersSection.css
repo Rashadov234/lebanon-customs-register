@@ -1,0 +1,21 @@
+.flow-views {
+  gap: 8px;
+}
+
+.flow-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 46px;
+  margin: 8px 0;
+}
+
+.flow-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.flow-chart {
+  margin: 6px 0 10px;
+}

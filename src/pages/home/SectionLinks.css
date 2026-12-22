@@ -1,0 +1,41 @@
+.section-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 28px 20px;
+}
+
+.section-links a {
+  padding: 14px 8px;
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.section-links span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 8px auto 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent-deep);
+  transition: 0.2s;
+}
+
+.section-links a:hover span {
+  background: var(--accent-gradient);
+  box-shadow: var(--glow);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 560px) {
+  .section-links a {
+    padding: 10px 2px;
+    font-size: 15px;
+  }
+}

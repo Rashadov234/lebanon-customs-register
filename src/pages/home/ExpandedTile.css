@@ -1,0 +1,21 @@
+.expanded-tile {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  padding: 18px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  line-height: 1.25;
+  animation: rise 0.4s var(--ease);
+}
+
+/* Keeps the margin of the last element inside the measured height */
+.expanded-tile > div {
+  display: flow-root;
+}
+
+/* A tile has room for slightly larger figures than the side panel */
+.expanded-tile .stats b {
+  font-size: 15.5px;
+}

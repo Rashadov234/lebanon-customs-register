@@ -1,0 +1,20 @@
+.map-sidebar {
+  max-height: 520px;
+  overflow: auto;
+}
+
+.map-sidebar > h4:first-child {
+  margin-top: 4px;
+}
+
+.map-sidebar__amount {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .map-sidebar {
+    max-height: none;
+  }
+}

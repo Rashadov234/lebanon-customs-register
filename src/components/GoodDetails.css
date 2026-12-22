@@ -1,0 +1,30 @@
+.good-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.good-breadcrumb > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.good-breadcrumb button {
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--accent-deep);
+}
+
+.good-breadcrumb button:hover {
+  text-decoration: underline;
+}
+
+.good-details__description {
+  max-width: 760px;
+  margin-top: 6px;
+}

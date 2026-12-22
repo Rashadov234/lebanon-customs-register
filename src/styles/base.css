@@ -1,0 +1,91 @@
+/* Defaults for plain HTML elements. */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 76px; /* room for the sticky filter bar */
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.6 Cairo, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Every section title has the blue bar on its leading edge. */
+h2 {
+  position: relative;
+  max-width: 900px;
+  padding-inline-start: 14px;
+  font-size: clamp(25px, 2.8vw, 33px);
+  text-wrap: balance;
+}
+
+h2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.12em;
+  bottom: 0.12em;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(#0c9fc1, #5bb2c6);
+}
+
+h4 {
+  margin: 18px 0 6px;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+a {
+  color: var(--accent-deep);
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #5bb2c6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

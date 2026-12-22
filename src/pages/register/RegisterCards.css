@@ -1,0 +1,52 @@
+.register-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.register-cards button {
+  padding: 13px 16px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  line-height: 1.4;
+  transition: 0.2s;
+}
+
+.register-cards button:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.register-cards__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.register-cards small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.register-cards small b {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .register-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .register-cards {
+    grid-template-columns: 1fr;
+  }
+}

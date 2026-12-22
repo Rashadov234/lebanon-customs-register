@@ -1,0 +1,53 @@
+.bar-list {
+  display: grid;
+  gap: 1px;
+}
+
+.bar-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 3px 12px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+  transition: background 0.15s;
+}
+
+.bar-list button:hover {
+  background: var(--soft);
+}
+
+.bar-list__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.bar-list__track {
+  grid-column: 1 / -1;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--line);
+}
+
+.bar-list__track i {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--bar-color);
+  animation: bar-grow 0.7s var(--ease);
+}
+
+.bar-list__empty {
+  padding: 8px;
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
+  }
+}

@@ -1,0 +1,33 @@
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 0.8px solid var(--line-strong);
+  background: rgb(255 255 255 / 0.95);
+}
+
+.filter-bar .container {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  overflow-x: auto;
+  padding-block: 9px;
+  scrollbar-width: none;
+}
+
+.filter-bar .field {
+  flex: none;
+  width: auto;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.filter-bar a {
+  margin-inline-start: auto;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}

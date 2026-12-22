@@ -1,0 +1,39 @@
+.register__controls {
+  margin-bottom: 14px;
+}
+
+.register__filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 170px auto;
+  align-items: start;
+  gap: 10px;
+}
+
+.register__clear {
+  min-height: 46px;
+}
+
+.register__summary {
+  margin-top: 14px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .register__filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .register__filters {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,37 @@
+.map-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+}
+
+.map-section__controls {
+  margin-bottom: 10px;
+}
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 13.5px;
+}
+
+.map-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-key i {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .map-section__grid {
+    grid-template-columns: 1fr;
+  }
+}

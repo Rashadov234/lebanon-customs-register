@@ -1,0 +1,23 @@
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detail-header h3 {
+  font-size: 22px;
+}
+
+.detail-header__end {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.detail-header__amount {
+  font-size: 26px;
+  font-weight: 800;
+  white-space: nowrap;
+}

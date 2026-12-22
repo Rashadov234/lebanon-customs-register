@@ -1,0 +1,185 @@
+/* Small building blocks used by several components. */
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 64px 0 8px;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.split-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ---------- Surfaces and controls ---------- */
+.card {
+  padding: 18px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.pill {
+  min-height: 42px;
+  padding: 7px 16px;
+  border: 0.8px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+}
+
+.pill:disabled {
+  opacity: 0.45;
+}
+
+.pill--accent {
+  border-color: transparent;
+  background: var(--accent-gradient);
+  box-shadow: var(--glow);
+  color: #fff;
+}
+
+.text-button {
+  min-height: 42px;
+  padding: 0 8px;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.field {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 0.8px solid var(--field-border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+
+/* ---------- Text ---------- */
+.lede {
+  max-width: 690px;
+  margin: 10px 0 22px;
+  color: var(--body);
+  font-size: 16.5px;
+}
+
+.finding {
+  margin: 14px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.loading-note {
+  padding: 12px 0;
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.headline-amount {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.stats b {
+  color: var(--ink);
+}
+
+/* ---------- Pages and entrances ---------- */
+.page-view {
+  animation: rise 0.5s var(--ease);
+}
+
+.page-view.container {
+  padding-bottom: 8px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(-34px) rotate(-3deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding-inline: 14px;
+  }
+
+  .section {
+    padding-top: 46px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .pill {
+    padding: 6px 13px;
+    font-size: 14px;
+  }
+}

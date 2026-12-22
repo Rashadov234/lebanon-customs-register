@@ -1,0 +1,41 @@
+.year-bars {
+  --bar: #b5dfe9;
+  --bar-on: var(--accent);
+
+  display: flex;
+  gap: 3px;
+  height: 92px;
+  margin-top: 8px;
+}
+
+.year-bars--exports {
+  --bar: #bfe3d0;
+  --bar-on: var(--green);
+}
+
+.year-bars button {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  border-radius: 4px;
+}
+
+.year-bars i {
+  width: 100%;
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+  transition: height 0.5s var(--ease);
+}
+
+.year-bars button:hover i,
+.year-bars .year-bars__bar--on i {
+  background: var(--bar-on);
+}
+
+.year-bars__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}

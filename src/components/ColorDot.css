@@ -1,0 +1,13 @@
+.color-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.color-dot--large {
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+}

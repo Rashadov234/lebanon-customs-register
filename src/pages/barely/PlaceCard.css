@@ -1,0 +1,11 @@
+.place-card {
+  margin: 4px 0 16px;
+  animation: deal 0.5s var(--ease);
+}
+
+.place-card__text {
+  max-width: 760px;
+  margin-top: 8px;
+  color: var(--body);
+  font-size: 15px;
+}

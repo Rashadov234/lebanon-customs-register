@@ -1,0 +1,63 @@
+.flow-diagram {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.flow-diagram__band {
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.flow-diagram__band:hover {
+  filter: brightness(0.9);
+}
+
+.flow-diagram text {
+  fill: var(--ink);
+  font: 700 14.5px Cairo, sans-serif;
+}
+
+.flow-diagram .flow-diagram__amount {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.flow-diagram__node {
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.flow-diagram__node--dimmed {
+  opacity: 0.4;
+}
+
+.flow-diagram__node:hover text,
+.flow-diagram__node:focus-visible text {
+  fill: var(--accent-deep);
+}
+
+.flow-diagram .flow-diagram__lebanon {
+  fill: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.flow-diagram__lebanon-amount {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .flow-diagram text,
+  .flow-diagram .flow-diagram__amount {
+    font-size: 12.5px;
+  }
+
+  .flow-diagram .flow-diagram__lebanon {
+    font-size: 16px;
+  }
+}
