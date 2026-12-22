@@ -125,3 +125,32 @@ export function useCountryRegister(countryId) {
     return records && records.filter((record) => record.countryId === countryId);
   }, [records, countryId, file]);
 }
+
+/** The whole register joined up, once every chapter file has arrived. */
+let fullRegister = null;
+
+/**
+ * Every record of every good: HS8 line x country x year, from 2016. About 5 MB, so it loads only
+ * when `isWanted` turns true. Null until then and while loading.
+ */
+export function useFullRegister(isWanted) {
+  const { registerFiles } = useCustomsData();
+  const [, setLoaded] = useState(null);
+
+  useEffect(() => {
+    if (!isWanted || fullRegister) return undefined;
+    let isMounted = true;
+    const files = [...new Set(Object.values(registerFiles.byChapter))];
+    Promise.all(files.map((file) => loadJson(`register/by-chapter/${file}.json`, decodeChapterFile)))
+      .then((parts) => {
+        fullRegister ??= parts.flat();
+        if (isMounted) setLoaded(fullRegister);
+      })
+      .catch((error) => console.error(error));
+    return () => {
+      isMounted = false;
+    };
+  }, [isWanted, registerFiles]);
+
+  return isWanted ? fullRegister : null;
+}

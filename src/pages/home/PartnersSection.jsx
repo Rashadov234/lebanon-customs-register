@@ -11,6 +11,7 @@ import {
 } from '../../lib/constants';
 import {
   buildFlow,
+  GOODS_KINDS_VIEW,
   largestLink,
   layoutFlow,
   leadingPartner,
@@ -20,7 +21,11 @@ import {
 import { formatAmount, formatPercent } from '../../lib/format';
 import { periodLabel } from '../../lib/records';
 import { useElementWidth } from '../../hooks/useElementWidth';
-import { useCustomsData, usePartnerHeadings } from '../../state/CustomsDataContext';
+import {
+  useCustomsData,
+  useFullRegister,
+  usePartnerHeadings,
+} from '../../state/CustomsDataContext';
 import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
 import { FlowDiagram } from './FlowDiagram';
 import { GroupBreakdown } from './GroupBreakdown';
@@ -31,9 +36,15 @@ const PARTNER_VIEWS = [
   { value: 'countries', label: 'Countries' },
 ];
 const GOODS_VIEWS = [
-  { value: 'kinds', label: 'Kinds of goods' },
-  { value: 'chapters', label: 'HS2 chapters' },
+  { value: GOODS_KINDS_VIEW, label: 'Kinds' },
+  { value: 2, label: 'HS2' },
+  { value: 4, label: 'HS4' },
+  { value: 6, label: 'HS6' },
+  { value: 8, label: 'HS8' },
 ];
+
+/** HS6 and HS8 need the full register; the other views use partner x HS4 totals. */
+const needsFullRegister = (goodsView) => goodsView !== GOODS_KINDS_VIEW && goodsView > 4;
 
 const LEADER_SENTENCE = {
   imports: { verb: 'supplies', whole: 'what Lebanon buys' },
@@ -98,11 +109,13 @@ function SelectionSummary({ selected, traced, metric, onOpen, onClear }) {
 export function PartnersSection() {
   const { countryById, goods } = useCustomsData();
   const { filters, openDetail, updateRegister } = useExplorer();
-  const records = usePartnerHeadings();
+  const partnerHeadings = usePartnerHeadings();
   const [chartRef, chartWidth] = useElementWidth();
 
   const [partnerView, setPartnerView] = useState('regions');
-  const [goodsView, setGoodsView] = useState('kinds');
+  const [goodsView, setGoodsView] = useState(GOODS_KINDS_VIEW);
+  const fullRegister = useFullRegister(needsFullRegister(goodsView));
+  const records = needsFullRegister(goodsView) ? fullRegister : partnerHeadings;
   const [selectedKey, setSelectedKey] = useState(null);
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
 
@@ -147,14 +160,18 @@ export function PartnersSection() {
     else if (type === NODE_TYPES.CHAPTER) openDetail({ hsCode: id });
     else if (type === NODE_TYPES.REGION || type === NODE_TYPES.KIND) setIsBreakdownOpen(true);
     else {
-      const view = type === NODE_TYPES.OTHER_COUNTRIES ? REGISTER_VIEWS.PARTNERS : 2;
+      const view = type === NODE_TYPES.OTHER_COUNTRIES ? REGISTER_VIEWS.PARTNERS : goodsView;
       updateRegister({ countryId: null, hsCode: null, view });
       navigateTo(PAGES.REGISTER);
     }
   }
 
   function renderFinding() {
-    if (!flow) return 'Fetching the register…';
+    if (!flow) {
+      return needsFullRegister(goodsView)
+        ? `Fetching the full register for HS${goodsView}, about 5 MB…`
+        : 'Fetching the register…';
+    }
     if (!flow.total) return null;
     if (!selected) return <LargestFlow flow={flow} filters={filters} />;
     return (
@@ -179,8 +196,9 @@ export function PartnersSection() {
             .{' '}
           </>
         )}
-        Bands are as thick as the trade they carry: partners on the left, goods on the right. Click
-        any band to trace it through to the other side.
+        Bands are as thick as the trade they carry: partners on the left, goods on the right, by kind
+        or at any HS level from chapter (HS2) to tariff line (HS8). Click any band to trace it
+        through to the other side.
       </p>
       <div className="card">
         <div className="split-row flow-views">
@@ -206,7 +224,7 @@ export function PartnersSection() {
             />
           )}
         </div>
-        {goodsView === 'chapters' && <Legend items={KIND_LEGEND} />}
+        {goodsView !== GOODS_KINDS_VIEW && <Legend items={KIND_LEGEND} />}
       </div>
       {selected && isBreakdownOpen && (
         <GroupBreakdown node={selected} onClose={() => setIsBreakdownOpen(false)} />

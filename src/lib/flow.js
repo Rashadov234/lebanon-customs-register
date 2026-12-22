@@ -8,12 +8,15 @@ import { countryIdOf, hsCodeAtLevel, rankTotals } from './records';
 
 const LARGEST_SHOWN = 10;
 
+/** The goods view that groups chapters into six kinds. The other views are HS levels: 2, 4, 6, 8. */
+export const GOODS_KINDS_VIEW = 'kinds';
+
 export const NODE_TYPES = {
   REGION: 'region',
   COUNTRY: 'country',
   OTHER_COUNTRIES: 'otherCountries',
   KIND: 'kind',
-  CHAPTER: 'chapter',
+  CHAPTER: 'chapter', // a good at any HS level
   OTHER_CHAPTERS: 'otherChapters',
 };
 
@@ -39,19 +42,24 @@ function partnerNodeFinder({ partnerView, rankedCountries, countryById, countryC
       : createNode(NODE_TYPES.OTHER_COUNTRIES, 'all', othersLabel, COLORS.neutral);
 }
 
-/** Returns a function that finds the right-hand node of an HS2 chapter. */
-function goodNodeFinder({ goodsView, rankedChapters, goods }) {
-  if (goodsView === 'kinds') {
+/** The HS level that a goods view totals by: kinds are built from chapters. */
+export const goodsLevelOf = (goodsView) => (goodsView === GOODS_KINDS_VIEW ? 2 : goodsView);
+
+/** Returns a function that finds the right-hand node of an HS code at the view's level. */
+function goodNodeFinder({ goodsView, rankedGoods, goods }) {
+  if (goodsView === GOODS_KINDS_VIEW) {
     return (chapter) => {
       const kind = kindOfGood(chapter);
       return createNode(NODE_TYPES.KIND, GOOD_KINDS.indexOf(kind), kind.name, kind.color);
     };
   }
-  const largest = new Set(rankedChapters.slice(0, LARGEST_SHOWN).map(({ key }) => key));
-  const othersLabel = `${rankedChapters.length - largest.size} others`;
-  return (chapter) =>
-    largest.has(chapter)
-      ? createNode(NODE_TYPES.CHAPTER, chapter, goods.nameOf(chapter), kindOfGood(chapter).color)
+  const largest = new Set(rankedGoods.slice(0, LARGEST_SHOWN).map(({ key }) => key));
+  const othersLabel = `${rankedGoods.length - largest.size} others`;
+  // HS6 and HS8 names are long, so the diagram uses the short form: "Cars (8703.23)"
+  const nameOf = goodsView > 4 ? goods.shortNameOf : goods.nameOf;
+  return (code) =>
+    largest.has(code)
+      ? createNode(NODE_TYPES.CHAPTER, code, nameOf(code), kindOfGood(code).color)
       : createNode(NODE_TYPES.OTHER_CHAPTERS, 'all', othersLabel, COLORS.neutral);
 }
 
@@ -66,7 +74,8 @@ const sortNodes = (nodes) =>
   [...nodes.values()].sort((a, b) => isOthers(a) - isOthers(b) || b.total - a.total);
 
 /**
- * records: country x HS4 records. partnerView: 'regions' | 'countries'. goodsView: 'kinds' | 'chapters'.
+ * records: country x HS4 records, or country x HS8 for the HS6 and HS8 views.
+ * partnerView: 'regions' | 'countries'. goodsView: 'kinds', or an HS level: 2, 4, 6 or 8.
  * Returns { left, right, links, total }, where links maps a left and right node to their shared total.
  */
 export function buildFlow({
@@ -79,11 +88,11 @@ export function buildFlow({
   countryColor,
 }) {
   const known = records.filter((record) => countryById.has(record.countryId));
-  const toChapter = hsCodeAtLevel(2);
-  const pairKeyOf = (record) => `${record.countryId}|${toChapter(record)}`;
+  const toGood = hsCodeAtLevel(goodsLevelOf(goodsView));
+  const pairKeyOf = (record) => `${record.countryId}|${toGood(record)}`;
 
   const rankedCountries = rankTotals(known, countryIdOf, filters, true);
-  const rankedChapters = rankTotals(known, toChapter, filters, true);
+  const rankedGoods = rankTotals(known, toGood, filters, true);
   const pairs = rankTotals(known, pairKeyOf, filters, true);
 
   const findPartner = partnerNodeFinder({
@@ -92,16 +101,16 @@ export function buildFlow({
     countryById,
     countryColor,
   });
-  const findGood = goodNodeFinder({ goodsView, rankedChapters, goods });
+  const findGood = goodNodeFinder({ goodsView, rankedGoods, goods });
 
   const left = new Map();
   const right = new Map();
   const links = new Map();
   let total = 0;
   for (const { key, total: amount } of pairs) {
-    const [countryId, chapter] = key.split('|');
+    const [countryId, code] = key.split('|');
     const partner = findPartner(Number(countryId));
-    const good = findGood(chapter);
+    const good = findGood(code);
     const link = linkKey(partner.key, good.key);
     addToNode(left, partner, amount);
     addToNode(right, good, amount);
