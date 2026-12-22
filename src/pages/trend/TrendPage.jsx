@@ -8,11 +8,14 @@ import { YearColumns } from '../../components/YearColumns';
 import { useYearRecords } from '../../hooks/useTradeTotals';
 import {
   DIRECTIONS,
+  FIRST_DETAILED_YEAR,
   FIRST_YEAR,
+  LAST_FULL_YEAR,
   METRIC_OPTIONS,
   METRICS,
   PARTIAL_YEAR,
 } from '../../lib/constants';
+import { largestImportFall } from '../../lib/facts';
 import { formatAmount } from '../../lib/format';
 import { amountOf, firstYearOf } from '../../lib/records';
 import { useCustomsData } from '../../state/CustomsDataContext';
@@ -20,18 +23,25 @@ import { useExplorer } from '../../state/ExplorerContext';
 import { YearHighlights } from './YearHighlights';
 import './TrendPage.css';
 
-const DEFAULT_YEAR = 2020;
-
-const TEXT = {
-  [METRICS.VALUE]: {
-    title: 'Imports fell 41% in 2020 and only passed their 2019 level in 2025',
-    note: '2026 is a partial year.',
-  },
-  [METRICS.WEIGHT]: {
-    title: 'Imports still weigh less than before the 2020 collapse',
-    note: 'Weights start in 2016.',
-  },
+const NOTES = {
+  [METRICS.VALUE]: `${PARTIAL_YEAR} is a partial year.`,
+  [METRICS.WEIGHT]: `Weights start in ${FIRST_DETAILED_YEAR}.`,
 };
+
+/** The headline for all of Lebanon's trade: its steepest fall in imports, and the recovery. */
+function overviewTitle(fall, metric) {
+  if (!fall) return 'Imports and exports, year by year';
+  const { year, share, before, recoveredIn } = fall;
+  const percent = `${Math.round(share * 100)}%`;
+  if (metric === METRICS.WEIGHT) {
+    return recoveredIn
+      ? `Imports by weight fell ${percent} in ${year} and passed their ${before} level again in ${recoveredIn}`
+      : `Imports still weigh less than before the ${year} collapse`;
+  }
+  return recoveredIn
+    ? `Imports fell ${percent} in ${year} and only passed their ${before} level in ${recoveredIn}`
+    : `Imports fell ${percent} in ${year} and are still below their ${before} level`;
+}
 
 /** One or two sentences that sum up the chart. */
 function summarize(records, firstYear, metric) {
@@ -54,7 +64,9 @@ function summarize(records, firstYear, metric) {
     `${formatAmount(imports, metric)} came in and ${formatAmount(exports, metric)} went out over ${firstYear}–${PARTIAL_YEAR}.`,
     `${isMostlyImports ? 'Imports' : 'Exports'} peaked in ${peak.year}, at ${formatAmount(amountOf(peak, larger), metric)}.`,
   ];
-  if (firstYear === FIRST_YEAR) sentences.push('Exports from 2016 leave out re-exports.');
+  if (firstYear === FIRST_YEAR) {
+    sentences.push(`Exports from ${FIRST_DETAILED_YEAR} leave out re-exports.`);
+  }
   return sentences.join(' ');
 }
 
@@ -76,19 +88,24 @@ export function TrendPage() {
   const { filters, setMetric, trend, setTrend } = useExplorer();
   const { countryId, hsCode } = trend;
   const records = useYearRecords(trend);
-  const [chosenYear, setChosenYear] = useState(DEFAULT_YEAR);
+  const [chosenYear, setChosenYear] = useState(null);
 
   const isNarrowed = countryId != null || Boolean(hsCode);
   const isDetailed = hsCode?.length > 4 || (countryId != null && Boolean(hsCode));
   const firstYear = firstYearOf(filters, isDetailed);
-  const year = chosenYear < firstYear ? DEFAULT_YEAR : chosenYear;
-  const { title, note } = TEXT[filters.metric];
+  const fall = largestImportFall(data.yearRecords, filters.metric);
+  // Until a year is clicked, the cards explain the year of the steepest fall.
+  const defaultYear = fall?.year ?? LAST_FULL_YEAR;
+  const year = chosenYear && chosenYear >= firstYear ? chosenYear : defaultYear;
+  const title = overviewTitle(fall, filters.metric);
+  const note = NOTES[filters.metric];
 
   return (
     <main className="container page-view">
       <PageHeader title="Trace a trend">
-        What came in and what went out each year, 2011 to 2026. Leave both boxes empty for all of
-        Lebanon’s trade, or narrow it to one partner, one good, or that good with that partner.
+        What came in and what went out each year, {FIRST_YEAR} to {PARTIAL_YEAR}. Leave both boxes
+        empty for all of Lebanon’s trade, or narrow it to one partner, one good, or that good with
+        that partner.
       </PageHeader>
       <div className="card">
         <div className="trend__filters">

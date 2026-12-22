@@ -1,0 +1,10 @@
+[
+  { "name": "Europe", "color": "#0c9fc1" },
+  { "name": "Asia", "color": "#f59e0b" },
+  { "name": "Middle East & N. Africa", "color": "#9a89cf" },
+  { "name": "North America", "color": "#57b384" },
+  { "name": "Latin America", "color": "#c25b5b" },
+  { "name": "Sub-Saharan Africa", "color": "#4a6fb5" },
+  { "name": "Oceania & Antarctica", "color": "#1e3a5f" },
+  { "name": "Not a country", "color": "#b8c2ce" }
+]

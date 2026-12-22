@@ -53,3 +53,7 @@ export const formatYear = (year) => (year === PARTIAL_YEAR ? `${year} (partial)`
 
 export const truncate = (text, maxLength) =>
   text.length > maxLength ? `${text.slice(0, maxLength - 1).trim()}…` : text;
+
+/** ["a", "b", "c"] -> "a, b and c" */
+export const formatList = (items) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');

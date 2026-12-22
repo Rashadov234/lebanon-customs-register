@@ -3,8 +3,14 @@ import { Flag } from '../../components/Flag';
 import { Legend } from '../../components/Legend';
 import { PageHeader } from '../../components/PageHeader';
 import { SegmentedControl } from '../../components/SegmentedControl';
-import { COLORS } from '../../lib/constants';
-import { formatAmount } from '../../lib/format';
+import {
+  COLORS,
+  FIRST_DETAILED_YEAR,
+  FIRST_YEAR,
+  LAST_FULL_YEAR,
+  PARTIAL_YEAR,
+} from '../../lib/constants';
+import { formatAmount, formatList } from '../../lib/format';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { PlaceCard } from './PlaceCard';
 import { LEFT_OUT, SIZE_BANDS } from './places';
@@ -70,14 +76,15 @@ const LeftOutNotes = () => (
       ))}
     </div>
     <p className="note barely__method">
-      Totals are added up from the portal’s full register, year by year, and leave out 2026, which is
-      partial. The portal’s own page uses an older summary, so some of its figures differ; where they
-      do, the card for that place gives both. Exports from 2016 leave out re-exports.
+      Totals are added up from the portal’s full register, year by year, and leave out{' '}
+      {PARTIAL_YEAR}, which is partial. The portal’s own page uses an older summary, so some of its
+      figures differ; where they do, the card for that place gives both. Exports from{' '}
+      {FIRST_DETAILED_YEAR} leave out re-exports.
     </p>
   </>
 );
 
-/** "Barely any trade": places with less than $1M of trade between 2011 and 2025. */
+/** "Barely any trade": places with less than $1M of trade over the complete years. */
 export function BarelyTradedPage() {
   const { barelyTraded } = useCustomsData();
   const [show, setShow] = useState('all');
@@ -85,6 +92,7 @@ export function BarelyTradedPage() {
 
   const traded = barelyTraded.filter(totalOf);
   const stateCount = traded.filter((place) => place.isState).length;
+  const untraded = barelyTraded.filter((place) => !totalOf(place)).map(({ name }) => name);
   const shownPlaces = barelyTraded
     .filter(({ isState }) => show === 'all' || isState === (show === 'states'))
     .sort((a, b) => totalOf(b) - totalOf(a));
@@ -101,9 +109,11 @@ export function BarelyTradedPage() {
   return (
     <main className="container page-view">
       <PageHeader title="Barely any trade">
-        {traded.length} places traded less than $1M with Lebanon between 2011 and 2025: {stateCount}{' '}
-        states and {traded.length - stateCount} territories. South Sudan and Western Sahara have no
-        entry at all. They are grouped by size below. Click one to open it.
+        {traded.length} places traded less than $1M with Lebanon between {FIRST_YEAR} and{' '}
+        {LAST_FULL_YEAR}: {stateCount} states and {traded.length - stateCount} territories.{' '}
+        {untraded.length > 0 &&
+          `${formatList(untraded)} ${untraded.length > 1 ? 'have' : 'has'} no entry at all. `}
+        They are grouped by size below. Click one to open it.
       </PageHeader>
       <div className="card">
         <div className="split-row barely__controls">

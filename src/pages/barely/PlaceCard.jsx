@@ -3,7 +3,14 @@ import { ColorDot } from '../../components/ColorDot';
 import { DetailHeader } from '../../components/DetailHeader';
 import { Flag } from '../../components/Flag';
 import { scrollBehavior } from '../../hooks/useMediaQuery';
-import { DIRECTIONS, METRICS, PARTIAL_YEAR } from '../../lib/constants';
+import {
+  DIRECTIONS,
+  FIRST_DETAILED_YEAR,
+  FIRST_YEAR,
+  LAST_FULL_YEAR,
+  METRICS,
+  PARTIAL_YEAR,
+} from '../../lib/constants';
 import { formatAmount } from '../../lib/format';
 import { kindOfGood } from '../../lib/goods';
 import { hsCodeAtLevel, rankTotals } from '../../lib/records';
@@ -50,7 +57,9 @@ export function PlaceCard({ place, onClose }) {
       />
       {total > 0 && (
         <div className="stats">
-          <span>2011–2025</span>
+          <span>
+            {FIRST_YEAR}–{LAST_FULL_YEAR}
+          </span>
           <span>
             In <b>{formatAmount(place.imports)}</b>
           </span>
@@ -62,7 +71,9 @@ export function PlaceCard({ place, onClose }) {
       <p className="place-card__text">{describePlace(place)}</p>
       {mainGoods.length > 0 && (
         <>
-          <h4>Main goods, 2016–2025</h4>
+          <h4>
+            Main goods, {FIRST_DETAILED_YEAR}–{LAST_FULL_YEAR}
+          </h4>
           <div className="bar-list">
             {mainGoods.map(({ key: hsCode, total: goodTotal }) => (
               <button

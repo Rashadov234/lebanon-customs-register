@@ -1,0 +1,32 @@
+{
+  "sizeBands": [
+    { "title": "No entry", "min": 0, "max": 0 },
+    { "title": "Under $1K", "min": 0, "max": 1000 },
+    { "title": "$1K to $10K", "min": 1000, "max": 10000 },
+    { "title": "$10K to $100K", "min": 10000, "max": 100000 },
+    { "title": "$100K to $1M", "min": 100000, "max": 1000000 }
+  ],
+  "leftOut": [
+    {
+      "title": "Antigua and Barbuda, Botswana, French Southern Territories",
+      "reason": "The portal’s “barely trade” page lists them under $1M, but its full register shows $1.3M, $1.1M and $1.4M."
+    },
+    {
+      "title": "Democratic Republic of the Congo",
+      "reason": "The portal marks it as having no records. In fact $867K sits under its old name, Zaire, nearly all of it exports in 2011. After 2011 the register has a single “Congo” entry and does not say which Congo it means, so a total for this country cannot be given."
+    },
+    {
+      "title": "Neutral Zone",
+      "reason": "Listed by the portal as a partner, but it is a customs label, not a country. It holds $25K."
+    }
+  ],
+  "noEntryReasons": {
+    "SS": "Independent since July 2011. Any trade may be filed under Sudan, which has entries every year."
+  },
+  "extraNotes": {
+    "GP": "It is part of France, and later trade may be filed there.",
+    "MQ": "It is part of France, and later trade may be filed there.",
+    "RE": "It is part of France, and later trade may be filed there.",
+    "GF": "It is part of France, and later trade may be filed there."
+  }
+}

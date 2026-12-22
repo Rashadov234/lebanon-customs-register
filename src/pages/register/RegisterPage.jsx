@@ -10,7 +10,7 @@ import {
   HS_LEVELS,
   PARTIAL_YEAR,
 } from '../../lib/constants';
-import { formatNumber } from '../../lib/format';
+import { formatList, formatNumber } from '../../lib/format';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
 import { CopyRowsButton } from './CopyRowsButton';
@@ -31,6 +31,22 @@ const LAYOUT_OPTIONS = [
 ];
 const ROWS_PER_PAGE = { cards: 60, table: 100 };
 
+/** "97 chapters, 1,215 headings, 5,123 subheadings and 5,886 tariff lines", counted from the data. */
+function levelCounts({ headings, tariffLines, goods }) {
+  const chapterCount = new Set(headings.map(({ code }) => code.slice(0, 2))).size;
+  const counts = [
+    `${formatNumber(chapterCount)} chapters`,
+    `${formatNumber(headings.length)} headings`,
+  ];
+  if (tariffLines.length) {
+    counts.push(
+      `${formatNumber(goods.subheadingNames.size)} subheadings`,
+      `${formatNumber(tariffLines.length)} tariff lines`,
+    );
+  }
+  return formatList(counts);
+}
+
 /** What the figures cover, for example "4,707 rows, 2016–2026. This detail starts in 2016." */
 function coverageNote({ rowCount, isDetailed, year }) {
   const firstYear = isDetailed ? FIRST_DETAILED_YEAR : FIRST_YEAR;
@@ -39,11 +55,11 @@ function coverageNote({ rowCount, isDetailed, year }) {
   const oneYear = year === PARTIAL_YEAR ? `${year} (partial)` : year;
   const period = showsOneYear ? oneYear : `${firstYear}–${PARTIAL_YEAR}`;
 
-  let explanation = 'Weights start in 2016.';
+  let explanation = `Weights start in ${FIRST_DETAILED_YEAR}.`;
   if (isTooEarly) {
-    explanation = 'The portal has no figures this fine before 2016. Pick a later year.';
+    explanation = `The portal has no figures this fine before ${FIRST_DETAILED_YEAR}. Pick a later year.`;
   } else if (isDetailed) {
-    explanation = 'This detail starts in 2016.';
+    explanation = `This detail starts in ${FIRST_DETAILED_YEAR}.`;
   }
   return `${formatNumber(rowCount)} rows, ${period}. ${explanation}`;
 }
@@ -126,9 +142,8 @@ export function RegisterPage() {
   return (
     <main className="container page-view">
       <PageHeader title="The full register">
-        Every record on the portal: 97 chapters, 1,215 headings, 5,123 subheadings and 5,886 tariff
-        lines, for every partner and every year. Pick a level, then narrow it by partner, good or
-        year.
+        Every record on the portal: {levelCounts(data)}, for every partner and every year. Pick a
+        level, then narrow it by partner, good or year.
       </PageHeader>
       <div className="card" id="register-card">
         <div className="split-row register__controls">

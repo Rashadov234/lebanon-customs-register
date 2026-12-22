@@ -1,4 +1,4 @@
-import { COLORS } from '../lib/constants';
+import { COLORS, PARTIAL_YEAR } from '../lib/constants';
 import { ColorDot } from './ColorDot';
 import './Legend.css';
 
@@ -17,5 +17,5 @@ export const Legend = ({ items }) => (
 export const YEAR_COLUMNS_LEGEND = [
   { label: 'Came in', color: COLORS.imports },
   { label: 'Went out', color: COLORS.exports },
-  { label: '2026 is partial' },
+  { label: `${PARTIAL_YEAR} is partial` },
 ];

@@ -1,7 +1,8 @@
 # Lebanon customs register
 
 An interactive site on Lebanon's imports and exports, 2011 to 2026, built with React and Vite.
-It is a static site: there is no server and no database, and the data sits in `public/data`.
+It is a static site: there is no server and no database. All data is kept as JSON: the customs
+figures in `public/data`, and the reference data the code builds on in `src/data`.
 
 ## Run it on your computer
 
@@ -40,6 +41,7 @@ public/
   data/               the customs data; its formats are described in public/data/README.md
   img/flags.webp      every flag in one image
 src/
+  data/               reference data, built into the site (see "Reference data" below)
   main.jsx            starts the app
   App.jsx             chooses the page to show
   pages/
@@ -78,16 +80,28 @@ Each component keeps its styles in a CSS file of the same name beside it.
 | To change                          | Edit                                                   |
 | ---------------------------------- | ------------------------------------------------------ |
 | Colours of the design              | `src/styles/tokens.css`                                |
-| Colours of regions, goods, charts  | `src/lib/constants.js`                                 |
+| Years covered, the data source     | `src/data/dataset.json`                                |
+| Kinds of goods and their colours   | `src/data/good-kinds.json`                             |
+| Regions and their colours          | `src/data/regions.json`                                |
+| Chart colours and interface words  | `src/lib/constants.js`                                 |
 | Shades on the map                  | `src/lib/map.js`                                       |
-| Headline and the three page links  | `src/pages/home/HomeHero.jsx`                          |
-| Footer notes                       | `src/components/SiteFooter.jsx`                        |
-| Text on "Barely any trade"         | `src/pages/barely/places.js`                           |
+| Notes and size groups on "Barely any trade" | `src/data/barely-traded-notes.json`           |
 | The figures                        | `public/data` (see its README)                         |
 
-A few sentences state figures as fixed text, so check them when the data changes: the home page
-headline and links (`HomeHero.jsx`), the timeline titles (`TimelineSection.jsx`), the introduction
-of the register (`RegisterPage.jsx`), `places.js` and the footer.
+No figure is written into the code. Sentences that quote one, such as the home page headline, the
+"Trace a trend" title, the register introduction and the footer, work it out from the data
+(`src/lib/facts.js`), so they stay right when the data files change.
+
+## Reference data
+
+These files are read when the site is built, so a change needs `npm run build` (or `npm run dev`).
+
+| File                              | Contents                                                        |
+| --------------------------------- | --------------------------------------------------------------- |
+| `dataset.json`                    | Source name and link; first year, first detailed year (weights, HS6, HS8, goods by country), and the partial last year; the region name for lines that are not countries |
+| `good-kinds.json`                 | The six kinds of goods: `name`, `color`, and `lastChapter`, the last HS2 chapter of the kind |
+| `regions.json`                    | Partner regions: `name` and `color`. The names match `region` in `public/data/countries.json` |
+| `barely-traded-notes.json`        | `sizeBands` (`title`, `min`, `max` in dollars; `max` 0 = no trade), `leftOut` (places dropped after checking, and why), `noEntryReasons` and `extraNotes` (sentences for particular places, by ISO code) |
 
 ## Sources
 
