@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 
-export const PAGES = { REGISTER: 'register', TREND: 'trend', BARELY: 'barely' };
+export const PAGES = {
+  REGISTER: 'register',
+  COMMODITIES: 'commodities',
+  TREND: 'trend',
+  BARELY: 'barely',
+};
 export const SECTIONS = {
   PARTNERS: 'partners',
   MAP: 'map',
-  GOODS: 'goods',
 };
+
+/** Home sections that became pages, so that old links still arrive. */
+const MOVED_SECTIONS = { timeline: PAGES.TREND, goods: PAGES.COMMODITIES };
 
 /**
  * The part of the address after "#" names either a page or a section of the home page.
@@ -13,7 +20,7 @@ export const SECTIONS = {
  */
 function readRoute(visit = 0) {
   const hash = window.location.hash.slice(1);
-  const target = hash === 'timeline' ? PAGES.TREND : hash; // the timeline section moved there
+  const target = MOVED_SECTIONS[hash] ?? hash;
   return {
     page: Object.values(PAGES).includes(target) ? target : null,
     section: Object.values(SECTIONS).includes(target) ? target : null,

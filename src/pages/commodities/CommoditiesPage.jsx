@@ -1,16 +1,26 @@
 import { useMemo, useState } from 'react';
 import { ColorDot } from '../../components/ColorDot';
 import { GoodDetails } from '../../components/GoodDetails';
+import { PageHeader } from '../../components/PageHeader';
+import { SegmentedControl } from '../../components/SegmentedControl';
 import { useTooltip } from '../../components/Tooltip';
-import { SECTIONS } from '../../hooks/useHashRoute';
+import { YearSelect } from '../../components/YearSelect';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useChapterTotals } from '../../hooks/useTradeTotals';
-import { COLORS, DIRECTION_TEXT, GOOD_KINDS } from '../../lib/constants';
+import {
+  COLORS,
+  DIRECTION_OPTIONS,
+  DIRECTION_TEXT,
+  GOOD_KINDS,
+  METRIC_OPTIONS,
+  PARTIAL_YEAR,
+} from '../../lib/constants';
 import { formatAmount, formatPercent } from '../../lib/format';
 import { kindOfGood } from '../../lib/goods';
+import { firstYearOf } from '../../lib/records';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
-import './GoodsSection.css';
+import './CommoditiesPage.css';
 
 const SHOWN_ON_PHONES = 15;
 const PHONE = '(max-width: 900px)';
@@ -79,10 +89,11 @@ function ChapterRow({ rank, name, code, amount, share, width, isOpen, onOpen }) 
   );
 }
 
-/** "Goods": all HS2 chapters as a ranked list, with the chosen one opened beside it. */
-export function GoodsSection() {
+/** "Commodities": all HS2 chapters as a ranked list, with the chosen one opened beside it. */
+export function CommoditiesPage() {
   const { goods } = useCustomsData();
-  const { filters, openDetail } = useExplorer();
+  const { filters, setDirection, setMetric, setYear, openDetail } = useExplorer();
+  const firstYear = firstYearOf(filters);
   const chapters = useChapterTotals();
   const isPhone = useMediaQuery(PHONE);
 
@@ -125,12 +136,26 @@ export function GoodsSection() {
     : `${chapters.length} chapters, ${formatAmount(total, filters.metric)} in all`;
 
   return (
-    <section className="section" id={SECTIONS.GOODS}>
-      <h2>{headline()}</h2>
-      <p className="lede">
+    <main className="container page-view">
+      <PageHeader title="Commodities">
         Every HS2 chapter, largest first. The bar splits the total by kind of good: click a part to
         keep only that kind. Pick a chapter to open it, then go on to HS4, HS6 and the final HS8 line.
-      </p>
+      </PageHeader>
+      <div className="commodities__controls">
+        <SegmentedControl
+          options={DIRECTION_OPTIONS}
+          value={filters.direction}
+          onChange={setDirection}
+        />
+        <SegmentedControl options={METRIC_OPTIONS} value={filters.metric} onChange={setMetric} />
+        <YearSelect
+          year={filters.year}
+          firstYear={firstYear}
+          allYearsLabel={`All years, ${firstYear}–${PARTIAL_YEAR}`}
+          onChange={setYear}
+        />
+      </div>
+      <h3 className="commodities__headline">{headline()}</h3>
 
       <div className="card goods-explorer" style={{ '--bar-color': COLORS[filters.direction] }}>
         <KindStrip
@@ -210,6 +235,6 @@ export function GoodsSection() {
           )}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

@@ -1,16 +1,10 @@
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { YearSelect } from '../../components/YearSelect';
 import { PAGES } from '../../hooks/useHashRoute';
-import { DIRECTIONS, METRIC_OPTIONS, PARTIAL_YEAR } from '../../lib/constants';
+import { DIRECTION_OPTIONS, METRIC_OPTIONS, PARTIAL_YEAR } from '../../lib/constants';
 import { firstYearOf } from '../../lib/records';
 import { useExplorer } from '../../state/ExplorerContext';
 import './FilterBar.css';
-
-const DIRECTION_OPTIONS = [
-  { value: DIRECTIONS.IMPORTS, label: 'Imports' },
-  { value: DIRECTIONS.EXPORTS, label: 'Exports' },
-  { value: DIRECTIONS.BOTH, label: 'Both' },
-];
 
 /** The sticky bar that filters every section of the home page. */
 export function FilterBar() {

@@ -7,6 +7,11 @@ export const PARTIAL_YEAR = 2026;
 
 export const DIRECTIONS = { IMPORTS: 'imports', EXPORTS: 'exports', BOTH: 'both' };
 export const METRICS = { VALUE: 'value', WEIGHT: 'weight' };
+export const DIRECTION_OPTIONS = [
+  { value: DIRECTIONS.IMPORTS, label: 'Imports' },
+  { value: DIRECTIONS.EXPORTS, label: 'Exports' },
+  { value: DIRECTIONS.BOTH, label: 'Both' },
+];
 export const METRIC_OPTIONS = [
   { value: METRICS.VALUE, label: 'Value' },
   { value: METRICS.WEIGHT, label: 'Weight' },

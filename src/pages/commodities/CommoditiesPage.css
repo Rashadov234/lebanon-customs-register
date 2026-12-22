@@ -1,3 +1,22 @@
+/* ---------- Page controls ---------- */
+.commodities__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.commodities__controls .field {
+  width: auto;
+}
+
+.commodities__headline {
+  margin: 26px 0 14px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
 /* ---------- Share of each kind of good ---------- */
 .kind-strip {
   display: flex;
@@ -159,7 +178,7 @@
 
 .goods-explorer__detail {
   position: sticky;
-  top: 78px; /* below the sticky filter bar */
+  top: 20px;
   min-height: 300px;
   padding-left: 22px;
   border-left: 0.8px solid var(--line-strong);
@@ -200,6 +219,10 @@
 }
 
 @media (max-width: 760px) {
+  .commodities__headline {
+    font-size: 20px;
+  }
+
   .kind-strip {
     height: 28px;
   }

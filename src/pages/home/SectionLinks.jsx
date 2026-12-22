@@ -28,18 +28,6 @@ const LINKS = [
       </svg>
     ),
   },
-  {
-    section: SECTIONS.GOODS,
-    label: 'Goods',
-    icon: (
-      <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="2.5" y="2.5" width="10" height="9" rx="2" />
-        <rect x="15" y="2.5" width="4.5" height="9" rx="1.5" />
-        <rect x="2.5" y="14" width="6" height="5.5" rx="1.5" />
-        <rect x="11" y="14" width="8.5" height="5.5" rx="1.5" />
-      </svg>
-    ),
-  },
 ];
 
 export const SectionLinks = () => (

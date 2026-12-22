@@ -5,6 +5,7 @@ import { SiteStrip } from './components/SiteStrip';
 import { PAGES, useHashRoute } from './hooks/useHashRoute';
 import { scrollBehavior } from './hooks/useMediaQuery';
 import { BarelyTradedPage } from './pages/barely/BarelyTradedPage';
+import { CommoditiesPage } from './pages/commodities/CommoditiesPage';
 import { HomePage } from './pages/home/HomePage';
 import { RegisterPage } from './pages/register/RegisterPage';
 import { TrendPage } from './pages/trend/TrendPage';
@@ -13,6 +14,7 @@ import { useExplorer } from './state/ExplorerContext';
 
 const PAGE_COMPONENTS = {
   [PAGES.REGISTER]: RegisterPage,
+  [PAGES.COMMODITIES]: CommoditiesPage,
   [PAGES.TREND]: TrendPage,
   [PAGES.BARELY]: BarelyTradedPage,
 };

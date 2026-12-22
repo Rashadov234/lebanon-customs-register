@@ -9,6 +9,12 @@ const PAGE_LINKS = [
     color: '#0c9fc1',
   },
   {
+    target: PAGES.COMMODITIES,
+    title: 'Commodities',
+    text: 'Every HS2 chapter ranked, each one open down to the HS8 line',
+    color: '#f59e0b',
+  },
+  {
     target: PAGES.TREND,
     title: 'Trace a trend',
     text: 'In against out, 2011–2026, for any partner, any good, or both',

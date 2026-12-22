@@ -1,6 +1,5 @@
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { FilterBar } from './FilterBar';
-import { GoodsSection } from './GoodsSection';
 import { HomeHero } from './HomeHero';
 import { MapSection } from './MapSection';
 import { PartnersSection } from './PartnersSection';
@@ -18,7 +17,6 @@ export function HomePage() {
           <div className="container">
             <PartnersSection />
             <MapSection />
-            <GoodsSection />
           </div>
         </>
       )}
