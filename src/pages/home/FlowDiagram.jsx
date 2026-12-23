@@ -73,13 +73,18 @@ function Bands({ bands, tooltipFor, onSelect }) {
   ));
 }
 
-/** A label on one line: "Turkey $12.2B" */
+/** An em space: about the width of one letter, and kept as it is inside SVG text. */
+const LABEL_GAP = '\u2003';
+
+/**
+ * A label on one line: "Turkey $12.2B". The gap is a space character, not an x offset, because
+ * an offset always moves right while Arabic puts the amount on the left of the name.
+ */
 const InlineLabel = ({ node, amount, x, anchor }) => (
   <text x={x} y={node.centerY + 5} textAnchor={anchor}>
     <tspan>{node.label}</tspan>
-    <tspan className="flow-diagram__amount" dx="8">
-      {amount}
-    </tspan>
+    {LABEL_GAP}
+    <tspan className="flow-diagram__amount">{amount}</tspan>
   </text>
 );
 
