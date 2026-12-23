@@ -1,41 +1,81 @@
+/*
+ * Each link takes a quarter of the row, as in a four-link row, and the links sit in the middle.
+ * 48px is the three gaps of such a row.
+ */
 .section-links {
+  --link-width: calc((100% - 48px) / 4);
+
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-block: 28px 20px;
+  grid-template-columns: repeat(2, minmax(0, var(--link-width)));
+  justify-content: center;
+  gap: 16px;
+  padding-block: 28px 0;
 }
 
-.section-links a {
-  padding: 14px 8px;
+.section-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
   border-radius: 16px;
-  color: var(--ink);
-  font-size: 20px;
-  font-weight: 800;
-  text-align: center;
   text-decoration: none;
+  transition: background 0.2s;
 }
 
-.section-links span {
+.section-link:hover,
+.section-link:focus-visible {
+  background: var(--tint);
+}
+
+.section-link__title {
+  position: relative;
+  padding-inline-start: 12px;
+  color: var(--ink);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* The short accent bar before the title */
+.section-link__title::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.12em;
+  bottom: 0.12em;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--accent-gradient);
+}
+
+.section-link__icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  margin: 8px auto 0;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--soft);
   color: var(--accent-deep);
-  transition: 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
-.section-links a:hover span {
+.section-link:hover .section-link__icon,
+.section-link:focus-visible .section-link__icon {
   background: var(--accent-gradient);
   box-shadow: var(--glow);
   color: #fff;
-  transform: translateY(-2px);
+  transform: translateY(2px);
 }
 
-@media (max-width: 560px) {
-  .section-links a {
-    padding: 10px 2px;
-    font-size: 15px;
+/* Phones: each link takes half the row, as in the two-column layout of a four-link row */
+@media (max-width: 760px) {
+  .section-links {
+    --link-width: calc((100% - 16px) / 2);
   }
 }
