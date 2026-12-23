@@ -13,7 +13,6 @@ import {
 import { formatList, formatNumber } from '../../lib/format';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
-import { CopyRowsButton } from './CopyRowsButton';
 import { RegisterCards } from './RegisterCards';
 import { RegisterTable } from './RegisterTable';
 import { createRowNames, sortRows } from './registerRows';
@@ -175,12 +174,9 @@ export function RegisterPage() {
         </div>
         {sortedRows ? (
           <>
-            <div className="split-row register__summary">
-              <p className="note">
-                {coverageNote({ rowCount: sortedRows.length, isDetailed, year: filters.year })}
-              </p>
-              <CopyRowsButton rows={sortedRows} view={view} nameOfRow={nameOfRow} />
-            </div>
+            <p className="note register__summary">
+              {coverageNote({ rowCount: sortedRows.length, isDetailed, year: filters.year })}
+            </p>
             <Rows
               rows={pageRows}
               allRows={sortedRows}
