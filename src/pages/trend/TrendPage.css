@@ -1,4 +1,4 @@
-/* Title, then the search bars, then the sentence that sums up the chart */
+/* Title and the sentence that sums up the chart, then the search bars, then the chart */
 .trend__filters {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
@@ -15,7 +15,7 @@
 }
 
 .trend__summary {
-  margin-top: 0;
+  margin-top: 6px;
   color: var(--body);
   font-weight: 600;
 }

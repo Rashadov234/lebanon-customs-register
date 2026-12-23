@@ -110,6 +110,12 @@ export function TrendPage() {
       </PageHeader>
       <div className="card">
         <h3 className="trend__headline">{isNarrowed ? narrowedTitle(trend, data) : title}</h3>
+        {records && (
+          <p className="finding trend__summary">
+            {summarize(records, firstYear, filters.metric)}{' '}
+            {isNarrowed ? note : `${note} ${t('trend.clickYear')}`}
+          </p>
+        )}
         <div className="trend__filters">
           <CountrySearch
             countryId={countryId}
@@ -120,10 +126,6 @@ export function TrendPage() {
         </div>
         {records ? (
           <>
-            <p className="finding trend__summary">
-              {summarize(records, firstYear, filters.metric)}{' '}
-              {isNarrowed ? note : `${note} ${t('trend.clickYear')}`}
-            </p>
             <Legend items={YEAR_COLUMNS_LEGEND} />
             <YearColumns
               records={records}
