@@ -26,7 +26,7 @@ import {
   usePartnerHeadings,
 } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
-import { FlowDiagram } from './FlowDiagram';
+import { FlowDiagram, flowLabelWidth } from './FlowDiagram';
 import { FlowSelectionDetails } from './FlowSelectionDetails';
 import './PartnersSection.css';
 import { isArabic, t } from '../../i18n';
@@ -115,8 +115,11 @@ export function PartnersSection() {
     [records, filters, partnerView, goodsView, countryById, goods],
   );
   const layout = useMemo(
-    () => (flow && chartWidth ? layoutFlow(flow, chartWidth, selectedKey) : null),
-    [flow, chartWidth, selectedKey],
+    () =>
+      flow && chartWidth
+        ? layoutFlow(flow, chartWidth, selectedKey, flowLabelWidth(filters.metric))
+        : null,
+    [flow, chartWidth, selectedKey, filters.metric],
   );
   const selected = layout?.selected ?? null;
 

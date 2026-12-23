@@ -264,13 +264,37 @@ function traceSelection({ selected, left, right, links, scale, edges }) {
   return { traced, bands };
 }
 
-/** Places every node, band and the Lebanon block for a drawing of the given width. */
-export function layoutFlow(flow, width, selectedKey) {
+/** Thin nodes have no room for two lines, so their name and amount share one. */
+export const hasInlineLabel = (node, isCompact) => !isCompact && node.slot < 40;
+
+/** Room for labels never takes more than this share of the width, so the bands stay visible. */
+const MAX_GUTTER_SHARE = 0.3;
+/** Space between a node and its label, and between the label and the edge. */
+export const LABEL_MARGIN = 9 + 8;
+
+/**
+ * Places every node, band and the Lebanon block for a drawing of the given width.
+ * `labelWidth(node, isInline, isCompact)` gives a label's width in pixels; the room beside each column grows
+ * to fit the widest one. Labels are longer in Arabic.
+ */
+export function layoutFlow(flow, width, selectedKey, labelWidth) {
   const sizes = sizesFor(width);
-  const { height, gutter, trunkWidth } = sizes;
   const scale = findScale(flow, sizes);
   const left = placeColumn(flow.left, { ...sizes, scale, total: flow.total });
   const right = placeColumn(flow.right, { ...sizes, scale, total: flow.total });
+  if (labelWidth) {
+    const { isCompact } = sizes;
+    const widest = Math.max(
+      ...[...left, ...right].map((node) =>
+        labelWidth(node, hasInlineLabel(node, isCompact), isCompact),
+      ),
+    );
+    sizes.gutter = Math.min(
+      Math.max(sizes.gutter, widest + LABEL_MARGIN),
+      width * MAX_GUTTER_SHARE,
+    );
+  }
+  const { height, gutter, trunkWidth } = sizes;
   const selected = [...left, ...right].find((node) => node.key === selectedKey) ?? null;
 
   const edges = {

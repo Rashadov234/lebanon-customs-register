@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { isArabic, t } from '../i18n';
 import { METRICS, PARTIAL_YEAR } from './constants';
 
 /** 1234567 -> "1,234,567" */
@@ -48,12 +48,18 @@ export function formatChartLabel(amount, metric) {
   return joinAmount(canRound ? { ...parts, number: Math.round(parts.number), decimals: 0 } : parts, metric);
 }
 
+/**
+ * In Arabic text the browser would move "$" and "%" to the other side of a number. Marking the
+ * number as a left-to-right island keeps "$12.5" and "26%" as they are written.
+ */
+const keepLeftToRight = (text) => (isArabic ? `\u2066${text}\u2069` : text);
+
 /** Share of a total: "26%", "<1%", or "–" when there is no total. */
 export function formatPercent(part, total) {
   if (!total) return '–';
   const percent = (part / total) * 100;
-  if (percent >= 1) return `${Math.round(percent)}%`;
-  return percent > 0 ? '<1%' : '0%';
+  if (percent >= 1) return keepLeftToRight(`${Math.round(percent)}%`);
+  return keepLeftToRight(percent > 0 ? '<1%' : '0%');
 }
 
 /** "870323" -> "8703.23" */

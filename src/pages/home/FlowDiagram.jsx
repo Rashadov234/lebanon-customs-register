@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTooltip } from '../../components/Tooltip';
 import { useReducedMotion } from '../../hooks/useMediaQuery';
 import { COLORS } from '../../lib/constants';
-import { bandPath, wrapLabel } from '../../lib/flow';
+import { bandPath, hasInlineLabel, LABEL_MARGIN, wrapLabel } from '../../lib/flow';
 import { formatAmount, formatPercent } from '../../lib/format';
 import './FlowDiagram.css';
 import { t } from '../../i18n';
@@ -80,19 +80,72 @@ const LABEL_GAP = '\u2003';
  * A label on one line: "Turkey $12.2B". The gap is a space character, not an x offset, because
  * an offset always moves right while Arabic puts the amount on the left of the name.
  */
-const InlineLabel = ({ node, amount, x, anchor }) => (
+const InlineLabel = ({ node, amount, x, anchor, maxWidth }) => (
   <text x={x} y={node.centerY + 5} textAnchor={anchor}>
-    <tspan>{node.label}</tspan>
+    <tspan>{fitInlineName(node.label, amount, maxWidth)}</tspan>
     {LABEL_GAP}
     <tspan className="flow-diagram__amount">{amount}</tspan>
   </text>
 );
 
+/** Longest line of a stacked label, in characters. */
+const wrapLength = (isCompact) => (isCompact ? 14 : 26);
+
+/** The fonts of FlowDiagram.css, for measuring labels before they are drawn. */
+const LABEL_FONTS = {
+  name: '700 14.5px Cairo, sans-serif',
+  amount: '600 14px Cairo, sans-serif',
+  /** Phones: names and amounts are both 12.5px */
+  compact: '700 12.5px Cairo, sans-serif',
+};
+let measuringContext;
+
+function textWidth(text, font) {
+  measuringContext ??= document.createElement('canvas').getContext('2d');
+  measuringContext.font = font;
+  return measuringContext.measureText(text).width;
+}
+
+/**
+ * Returns labelWidth(node, isInline, isCompact) for layoutFlow(): how wide a node's label will be. The amount
+ * is measured at its total, which is the longest it gets. A tenth is added in case Cairo has not
+ * loaded yet and a fallback font is measured instead.
+ */
+export const flowLabelWidth = (metric) => (node, isInline, isCompact) => {
+  const amount = formatAmount(node.total, metric);
+  if (isInline) {
+    const parts = [
+      textWidth(node.label, LABEL_FONTS.name),
+      textWidth(LABEL_GAP, LABEL_FONTS.name),
+      textWidth(amount, LABEL_FONTS.amount),
+    ];
+    return parts.reduce((sum, part) => sum + part, 0) * 1.1;
+  }
+  const font = isCompact ? LABEL_FONTS.compact : LABEL_FONTS.name;
+  const lines = wrapLabel(node.label, wrapLength(isCompact));
+  const amountFont = isCompact ? LABEL_FONTS.compact : LABEL_FONTS.amount;
+  const widths = lines.map((line) => textWidth(line, font));
+  return Math.max(...widths, textWidth(amount, amountFont)) * 1.1;
+};
+
+/**
+ * The name of a one-line label, shortened with "…" when the label would not fit in `maxWidth`.
+ * That happens on narrow screens, where the room beside the columns stops growing.
+ */
+function fitInlineName(name, amount, maxWidth) {
+  const rest = textWidth(LABEL_GAP, LABEL_FONTS.name) + textWidth(amount, LABEL_FONTS.amount);
+  const fits = (text) => (textWidth(text, LABEL_FONTS.name) + rest) * 1.1 <= maxWidth;
+  if (fits(name)) return name;
+  let shortened = name;
+  while (shortened.length > 1 && !fits(`${shortened}…`)) shortened = shortened.slice(0, -1);
+  return `${shortened.trimEnd()}…`;
+}
+
 /** A label with the name above the amount, wrapped when it is long. */
 function StackedLabel({ node, amount, x, anchor, isCompact }) {
   const lineHeight = isCompact ? 14 : 18;
   const firstBaseline = isCompact ? 8 : 12;
-  const lines = wrapLabel(node.label, isCompact ? 14 : 26);
+  const lines = wrapLabel(node.label, wrapLength(isCompact));
   const top = node.centerY - (lines.length * lineHeight) / 2 + firstBaseline;
   return (
     <text textAnchor={anchor}>
@@ -155,8 +208,8 @@ function FlowNode({ node, isLeft, layout, tracedAmount, metric, tooltip, onSelec
         rx={Math.min(3, node.height / 2)}
         fill={node.color}
       />
-      {!isCompact && node.slot < 40 ? (
-        <InlineLabel {...label} />
+      {hasInlineLabel(node, isCompact) ? (
+        <InlineLabel {...label} maxWidth={gutter - LABEL_MARGIN} />
       ) : (
         <StackedLabel {...label} isCompact={isCompact} />
       )}

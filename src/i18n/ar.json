@@ -6,10 +6,10 @@
   "lang.otherCode": "en",
   "lang.switchLabel": "Read this page in English",
 
-  "amount.dollars.billion": "${number} مليار",
-  "amount.dollars.million": "${number} مليون",
-  "amount.dollars.thousand": "${number} ألف",
-  "amount.dollars.one": "${number}",
+  "amount.dollars.billion": "\u2066${number}\u2069 مليار",
+  "amount.dollars.million": "\u2066${number}\u2069 مليون",
+  "amount.dollars.thousand": "\u2066${number}\u2069 ألف",
+  "amount.dollars.one": "\u2066${number}\u2069",
   "amount.weight.megatonne": "{number} مليون طن",
   "amount.weight.kilotonne": "{number} ألف طن",
   "amount.weight.tonne": "{number} طن",
@@ -168,7 +168,7 @@
   "highlights.biggestFall": "أكبر تراجع في الواردات",
   "highlights.rise": "+{amount} مقارنة بـ{year}",
   "highlights.fall": "−{amount} مقارنة بـ{year}",
-  "highlights.ratio.value": "${ratio} واردات مقابل كل $1 صادرات",
+  "highlights.ratio.value": "\u2066${ratio}\u2069 واردات مقابل كل \u2066$1\u2069 صادرات",
   "highlights.ratio.weight": "{ratio} طن واردات مقابل كل طن صادرات",
 
   "commodities.title": "السلع",
