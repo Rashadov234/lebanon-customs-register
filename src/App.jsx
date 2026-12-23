@@ -1,6 +1,5 @@
 import { Activity, useEffect, useRef } from 'react';
 import { DetailDrawer } from './components/DetailDrawer';
-import { SiteFooter } from './components/SiteFooter';
 import { SiteStrip } from './components/SiteStrip';
 import { PAGES, useHashRoute } from './hooks/useHashRoute';
 import { scrollBehavior } from './hooks/useMediaQuery';
@@ -63,7 +62,6 @@ export function App() {
           </Activity>
         ))}
       {isReady && <DetailDrawer />}
-      <SiteFooter />
     </>
   );
 }

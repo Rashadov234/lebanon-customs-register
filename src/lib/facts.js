@@ -47,11 +47,3 @@ export function largestImportFall(yearRecords, metric) {
   return { ...fall, recoveredIn: recovery?.[0] ?? null };
 }
 
-/** How much less the HS4 goods tables add up to than the yearly totals, in imports, before 2016. */
-export function earlyImportsGap({ yearRecords, headingRecords }) {
-  const sumBefore = (records) =>
-    records
-      .filter(({ year }) => year < FIRST_DETAILED_YEAR)
-      .reduce((sum, { imports }) => sum + imports, 0);
-  return sumBefore(yearRecords) - sumBefore(headingRecords);
-}

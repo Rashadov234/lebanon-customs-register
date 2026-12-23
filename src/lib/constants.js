@@ -6,7 +6,6 @@ import dataset from '../data/dataset.json';
 import goodKinds from '../data/good-kinds.json';
 import regions from '../data/regions.json';
 
-export const DATA_SOURCE = dataset.source;
 /** Years covered by the register. */
 export const FIRST_YEAR = dataset.firstYear;
 /** Weights, HS6/HS8 lines and "which partner bought which good" only exist from this year on. */
