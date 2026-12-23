@@ -1,0 +1,14 @@
+.flow-details {
+  margin-top: 14px;
+  animation: rise 0.4s var(--ease);
+}
+
+.flow-details__text {
+  max-width: 620px;
+  margin-top: 10px;
+}
+
+/* The card is as wide as the page: a little more room for the figures */
+.flow-details .stats b {
+  font-size: 15.5px;
+}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Legend } from '../../components/Legend';
 import { SegmentedControl } from '../../components/SegmentedControl';
-import { navigateTo, PAGES, SECTIONS } from '../../hooks/useHashRoute';
+import { SECTIONS } from '../../hooks/useHashRoute';
 import {
   COLORS,
   DIRECTION_TEXT,
@@ -12,11 +12,11 @@ import {
 import {
   buildFlow,
   GOODS_KINDS_VIEW,
+  goodsLevelOf,
   largestLink,
   layoutFlow,
   leadingPartner,
   mainCounterparts,
-  NODE_TYPES,
 } from '../../lib/flow';
 import { formatAmount, formatPercent } from '../../lib/format';
 import { periodLabel } from '../../lib/records';
@@ -26,9 +26,9 @@ import {
   useFullRegister,
   usePartnerHeadings,
 } from '../../state/CustomsDataContext';
-import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
+import { useExplorer } from '../../state/ExplorerContext';
 import { FlowDiagram } from './FlowDiagram';
-import { GroupBreakdown } from './GroupBreakdown';
+import { FlowSelectionDetails } from './FlowSelectionDetails';
 import './PartnersSection.css';
 
 const PARTNER_VIEWS = [
@@ -73,42 +73,23 @@ function LargestFlow({ flow, filters }) {
   return `The largest flow of all is ${good.label.toLowerCase()} ${preposition} ${partnerName}, at ${formatAmount(amount, filters.metric)}.`;
 }
 
-const OPEN_LABELS = {
-  [NODE_TYPES.COUNTRY]: 'Full details',
-  [NODE_TYPES.CHAPTER]: 'Full details',
-  [NODE_TYPES.OTHER_COUNTRIES]: 'Open in the register',
-  [NODE_TYPES.OTHER_CHAPTERS]: 'Open in the register',
-  [NODE_TYPES.REGION]: 'See what is in it',
-  [NODE_TYPES.KIND]: 'See what is in it',
-};
-
-/** Describes the selected band and offers ways to go further. */
-function SelectionSummary({ selected, traced, metric, onOpen, onClear }) {
+/** Describes the selected band. Its details open in the card under the diagram. */
+function SelectionSummary({ selected, traced, metric }) {
   const main = mainCounterparts(traced)
     .slice(0, 2)
     .map(({ node, amount }) => `${node.label} (${formatPercent(amount, selected.total)})`);
   return (
-    <>
-      <span>
-        {selected.label}: {formatAmount(selected.total, metric)}
-        {main.length > 0 && `, mostly ${main.join(' and ')}`}.
-      </span>
-      <span className="flow-actions">
-        <button type="button" className="text-button" onClick={onOpen}>
-          {OPEN_LABELS[selected.type]}
-        </button>
-        <button type="button" className="text-button" onClick={onClear}>
-          Show everything
-        </button>
-      </span>
-    </>
+    <span>
+      {selected.label}: {formatAmount(selected.total, metric)}
+      {main.length > 0 && `, mostly ${main.join(' and ')}`}.
+    </span>
   );
 }
 
 /** "Partners": what flows from each partner, through Lebanon, to each kind of good. */
 export function PartnersSection() {
   const { countryById, goods } = useCustomsData();
-  const { filters, openDetail, updateRegister } = useExplorer();
+  const { filters } = useExplorer();
   const partnerHeadings = usePartnerHeadings();
   const [chartRef, chartWidth] = useElementWidth();
 
@@ -117,7 +98,6 @@ export function PartnersSection() {
   const fullRegister = useFullRegister(needsFullRegister(goodsView));
   const records = needsFullRegister(goodsView) ? fullRegister : partnerHeadings;
   const [selectedKey, setSelectedKey] = useState(null);
-  const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
 
   const flow = useMemo(
     () =>
@@ -142,28 +122,15 @@ export function PartnersSection() {
   // A change of filter can remove the selected node. Forget it then, so that it does not come back.
   if (layout && selectedKey && !selected) setSelectedKey(null);
 
+  /** Clicking a band opens its details; clicking it again, or closing them, shows everything. */
   function select(key) {
     setSelectedKey((current) => (current === key ? null : key));
-    setIsBreakdownOpen(false);
   }
   function changeView(setView) {
     return (view) => {
       setView(view);
       setSelectedKey(null);
-      setIsBreakdownOpen(false);
     };
-  }
-
-  function openSelected() {
-    const { type, id } = selected;
-    if (type === NODE_TYPES.COUNTRY) openDetail({ countryId: id });
-    else if (type === NODE_TYPES.CHAPTER) openDetail({ hsCode: id });
-    else if (type === NODE_TYPES.REGION || type === NODE_TYPES.KIND) setIsBreakdownOpen(true);
-    else {
-      const view = type === NODE_TYPES.OTHER_COUNTRIES ? REGISTER_VIEWS.PARTNERS : goodsView;
-      updateRegister({ countryId: null, hsCode: null, view });
-      navigateTo(PAGES.REGISTER);
-    }
   }
 
   function renderFinding() {
@@ -175,13 +142,7 @@ export function PartnersSection() {
     if (!flow.total) return null;
     if (!selected) return <LargestFlow flow={flow} filters={filters} />;
     return (
-      <SelectionSummary
-        selected={selected}
-        traced={layout.traced}
-        metric={filters.metric}
-        onOpen={openSelected}
-        onClear={() => select(selected.key)}
-      />
+      <SelectionSummary selected={selected} traced={layout.traced} metric={filters.metric} />
     );
   }
 
@@ -198,7 +159,7 @@ export function PartnersSection() {
         )}
         Bands are as thick as the trade they carry: partners on the left, goods on the right, by kind
         or at any HS level from chapter (HS2) to tariff line (HS8). Click any band to trace it
-        through to the other side.
+        through to the other side and open its details below; close them to see everything again.
       </p>
       <div className="card">
         <div className="split-row flow-views">
@@ -226,8 +187,13 @@ export function PartnersSection() {
         </div>
         {goodsView !== GOODS_KINDS_VIEW && <Legend items={KIND_LEGEND} />}
       </div>
-      {selected && isBreakdownOpen && (
-        <GroupBreakdown node={selected} onClose={() => setIsBreakdownOpen(false)} />
+      {selected && (
+        <FlowSelectionDetails
+          key={selected.key}
+          node={selected}
+          goodsLevel={goodsLevelOf(goodsView)}
+          onClose={() => setSelectedKey(null)}
+        />
       )}
     </section>
   );
