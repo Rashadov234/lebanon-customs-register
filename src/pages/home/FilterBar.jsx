@@ -1,6 +1,5 @@
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { YearSelect } from '../../components/YearSelect';
-import { PAGES } from '../../hooks/useHashRoute';
 import { DIRECTION_OPTIONS, METRIC_OPTIONS, PARTIAL_YEAR } from '../../lib/constants';
 import { firstYearOf } from '../../lib/records';
 import { useExplorer } from '../../state/ExplorerContext';
@@ -25,7 +24,6 @@ export function FilterBar() {
           allYearsLabel={`All years, ${firstYear}–${PARTIAL_YEAR}`}
           onChange={setYear}
         />
-        <a href={`#${PAGES.REGISTER}`}>Find a good or a country</a>
       </div>
     </div>
   );

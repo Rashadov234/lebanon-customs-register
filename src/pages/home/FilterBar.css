@@ -24,10 +24,3 @@
   font-weight: 700;
 }
 
-.filter-bar a {
-  margin-inline-start: auto;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
