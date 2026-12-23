@@ -1,5 +1,5 @@
 .site-strip {
-  height: 28px;
+  height: 34px;
   background: var(--ink);
 }
 
@@ -11,7 +11,7 @@
 }
 
 .site-strip__language {
-  padding: 4px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
   color: #fff;
   font-size: 13px;

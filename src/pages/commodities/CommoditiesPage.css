@@ -262,3 +262,15 @@
     display: none;
   }
 }
+
+/* Phones: names wrap instead of being cut off */
+@media (max-width: 560px) {
+  .kind-card__name,
+  .chapter-row__name > span {
+    white-space: normal;
+  }
+
+  .chapter-row__name {
+    align-items: baseline;
+  }
+}

@@ -119,17 +119,45 @@
   }
 }
 
-@media (max-width: 420px) {
-  .page-link {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'title'
-      'text'
-      'open';
+@media (max-width: 560px) {
+  .home-hero > .container {
+    gap: 24px;
+    padding-block: 28px 32px;
   }
 
+  .page-links {
+    gap: 10px;
+  }
+
+  .page-link {
+    column-gap: 12px;
+    padding: 15px 14px 13px 16px;
+  }
+
+  .page-link b {
+    font-size: 17px;
+  }
+
+  .page-link > span {
+    font-size: 13px;
+  }
+
+  /* The words stay for screen readers; the eye sees a round arrow. */
   .page-link > .page-link__open {
-    justify-self: start;
-    margin-top: 12px;
+    justify-content: center;
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .page-link > .page-link__open::after {
+    content: '→';
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  [dir='rtl'] .page-link > .page-link__open::after {
+    content: '←';
   }
 }

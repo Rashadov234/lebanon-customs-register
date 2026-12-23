@@ -1,3 +1,9 @@
+@media (max-width: 700px) {
+  .year-columns {
+    mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  }
+}
+
 .year-columns {
   overflow-x: auto;
   direction: ltr; /* years run left to right in Arabic too, and scrollLeft keeps its meaning */

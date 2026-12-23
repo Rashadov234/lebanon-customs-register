@@ -24,3 +24,35 @@
   font-weight: 700;
 }
 
+/*
+ * Phones: Imports / Exports / Both across the whole width, then Value / Weight beside the year.
+ * Everything is in view, with no sideways scrolling.
+ */
+@media (max-width: 560px) {
+  .filter-bar .container {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-block: 8px;
+  }
+
+  .filter-bar .segmented:first-child {
+    flex: 1 1 100%;
+  }
+
+  .filter-bar .segmented:first-child button {
+    flex: 1;
+  }
+
+  .filter-bar .segmented button {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  .filter-bar .field {
+    flex: 1;
+    height: 42px;
+    font-size: 14px;
+  }
+}
+

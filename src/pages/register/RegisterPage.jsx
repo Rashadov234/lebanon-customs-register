@@ -19,6 +19,7 @@ import { createRowNames, sortRows } from './registerRows';
 import { useRegisterRows } from './useRegisterRows';
 import './RegisterPage.css';
 import { t } from '../../i18n';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const VIEW_OPTIONS = [
   ...HS_LEVELS.map((level) => ({ value: level, label: `HS${level}` })),
@@ -30,6 +31,9 @@ const LAYOUT_OPTIONS = [
   { value: 'table', label: t('register.layout.table') },
 ];
 const ROWS_PER_PAGE = { cards: 60, table: 100 };
+/** Phones show fewer cards at a time, so that a page is not endless to scroll. */
+const CARDS_ON_PHONES = 20;
+const PHONE = '(max-width: 640px)';
 
 /** "97 chapters, 1,215 headings, 5,123 subheadings and 5,886 tariff lines", counted from the data. */
 function levelCounts({ headings, tariffLines, goods }) {
@@ -101,7 +105,8 @@ export function RegisterPage() {
     [rows, sortBy, sortDescending, nameOfRow],
   );
 
-  const rowsPerPage = ROWS_PER_PAGE[layout];
+  const isPhone = useMediaQuery(PHONE);
+  const rowsPerPage = isPhone && layout === 'cards' ? CARDS_ON_PHONES : ROWS_PER_PAGE[layout];
   const pageCount = Math.max(1, Math.ceil((sortedRows?.length ?? 0) / rowsPerPage));
   const page = Math.min(register.page, pageCount - 1);
   const pageRows = sortedRows?.slice(page * rowsPerPage, (page + 1) * rowsPerPage);

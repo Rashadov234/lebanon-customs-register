@@ -356,7 +356,7 @@ export function bandPath({ x0, top0, bottom0, x1, top1, bottom1 }) {
   ].join('');
 }
 
-/** Splits a label into at most three lines. */
+/** Splits a label into at most three lines. A longer one ends in "…". */
 export function wrapLabel(label, maxLineLength) {
   const lines = [''];
   for (const word of label.split(' ')) {
@@ -365,5 +365,5 @@ export function wrapLabel(label, maxLineLength) {
     if (current && extended.length > maxLineLength) lines.push(word);
     else lines[lines.length - 1] = extended;
   }
-  return lines.slice(0, 3);
+  return lines.length > 3 ? [...lines.slice(0, 2), `${lines[2]}…`] : lines;
 }

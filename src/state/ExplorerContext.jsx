@@ -23,7 +23,8 @@ const INITIAL_REGISTER = {
   sortBy: 'imports',
   sortDescending: true,
   page: 0,
-  layout: 'table',
+  // phones start with cards: the table is wider than their screen
+  layout: window.matchMedia('(max-width: 640px)').matches ? 'cards' : 'table',
 };
 
 /** The most useful register view when arriving from a country, a good, or both. */

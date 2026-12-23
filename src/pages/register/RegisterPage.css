@@ -32,8 +32,13 @@
   }
 }
 
+/* Phones: the two search boxes on their own rows, then the year beside Clear */
 @media (max-width: 560px) {
   .register__filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+  }
+
+  .register__filters > :nth-child(-n + 2) {
+    grid-column: 1 / -1;
   }
 }
