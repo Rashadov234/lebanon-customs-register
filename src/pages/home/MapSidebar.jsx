@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CountryBars, GoodBars } from '../../components/BarList';
 import { DetailHeader } from '../../components/DetailHeader';
 import { Flag } from '../../components/Flag';
@@ -67,9 +68,53 @@ function CountrySummary({ countryId, hsCode, partners, onClose }) {
   );
 }
 
+/** The ranked partners, with a box to find one by name. Bars keep their size against the largest. */
+function PartnerList({ partners, hsCode, onSelectCountry }) {
+  const { countryById } = useCustomsData();
+  const { filters } = useExplorer();
+  const [query, setQuery] = useState('');
+
+  const text = query.trim().toLowerCase();
+  const matches = text
+    ? partners.filter(({ key }) => countryById.get(key).name.toLowerCase().includes(text))
+    : partners;
+
+  return (
+    <>
+      <div className="map-sidebar__search">
+        <input
+          className="field"
+          type="search"
+          placeholder="Find a country"
+          aria-label="Find a country"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
+      <h4>
+        {DIRECTION_TEXT[filters.direction].partnersHeading},{' '}
+        {periodLabel(filters, firstYearOf(filters, Boolean(hsCode)))}
+        {text && `: ${matches.length} of ${partners.length}`}
+      </h4>
+      {matches.length ? (
+        <CountryBars
+          key={`${hsCode}|${text}`}
+          totals={matches}
+          maxTotal={partners[0].total}
+          initialCount={12}
+          onSelect={onSelectCountry}
+        />
+      ) : (
+        <p className="note map-sidebar__empty">
+          {text ? 'No partner matches.' : 'Nothing recorded for this choice.'}
+        </p>
+      )}
+    </>
+  );
+}
+
 /** Beside the map: the ranked partners, or a summary of the selected one. */
 export function MapSidebar({ partners, countryId, hsCode, onSelectCountry }) {
-  const { filters } = useExplorer();
   if (!partners) return <LoadingNote />;
 
   return (
@@ -82,18 +127,7 @@ export function MapSidebar({ partners, countryId, hsCode, onSelectCountry }) {
           onClose={() => onSelectCountry(countryId)}
         />
       ) : (
-        <>
-          <h4>
-            {DIRECTION_TEXT[filters.direction].partnersHeading},{' '}
-            {periodLabel(filters, firstYearOf(filters, Boolean(hsCode)))}
-          </h4>
-          <CountryBars
-            key={hsCode}
-            totals={partners}
-            initialCount={12}
-            onSelect={onSelectCountry}
-          />
-        </>
+        <PartnerList partners={partners} hsCode={hsCode} onSelectCountry={onSelectCountry} />
       )}
     </div>
   );

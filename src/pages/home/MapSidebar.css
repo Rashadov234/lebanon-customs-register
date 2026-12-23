@@ -7,6 +7,23 @@
   margin-top: 4px;
 }
 
+/* Stays at the top while the list scrolls under it */
+.map-sidebar__search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 4px;
+  background: #fff;
+}
+
+.map-sidebar__search + h4 {
+  margin-top: 12px;
+}
+
+.map-sidebar__empty {
+  padding: 8px;
+}
+
 .map-sidebar__amount {
   font-size: 32px;
   font-weight: 800;

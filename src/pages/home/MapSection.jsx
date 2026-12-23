@@ -1,17 +1,13 @@
-import { useState } from 'react';
-import { SegmentedControl } from '../../components/SegmentedControl';
 import { SECTIONS } from '../../hooks/useHashRoute';
 import { usePartnerTotals } from '../../hooks/useTradeTotals';
 import { DIRECTION_TEXT } from '../../lib/constants';
 import { formatRoundAmount, truncate } from '../../lib/format';
-import { MAP_SHADES, MAP_VIEWS, NO_TRADE_COLOR, shadeSteps } from '../../lib/map';
+import { MAP_SHADES, NO_TRADE_COLOR, shadeSteps } from '../../lib/map';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import { MapSidebar } from './MapSidebar';
 import { WorldMap } from './WorldMap';
 import './MapSection.css';
-
-const VIEW_OPTIONS = Object.entries(MAP_VIEWS).map(([value, { label }]) => ({ value, label }));
 
 /** What each shade on the map stands for. */
 function MapKey({ steps, shades, metric }) {
@@ -45,7 +41,6 @@ const NO_PARTNERS = [];
 export function MapSection() {
   const { countryById, goods } = useCustomsData();
   const { filters, mapSelection, setMapSelection } = useExplorer();
-  const [view, setView] = useState('world');
   const { countryId, hsCode } = mapSelection;
   const loadedPartners = usePartnerTotals(hsCode);
   const partners = loadedPartners ?? NO_PARTNERS;
@@ -76,9 +71,8 @@ export function MapSection() {
       </p>
       <div className="card map-section__grid">
         <div>
-          <div className="split-row map-section__controls">
-            <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={setView} />
-            {hsCode && (
+          {hsCode && (
+            <div className="split-row map-section__controls">
               <button
                 type="button"
                 className="pill pill--accent"
@@ -86,10 +80,9 @@ export function MapSection() {
               >
                 {truncate(goods.shortNameOf(hsCode), 46)} &nbsp;✕
               </button>
-            )}
-          </div>
+            </div>
+          )}
           <WorldMap
-            view={view}
             partners={partners}
             steps={steps}
             shades={shades}

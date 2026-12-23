@@ -9,11 +9,8 @@ export const MAP_SHADES = {
   both: ['#e8edf3', '#ccd6e2', '#a9b9cc', '#8097b2', '#577394'],
 };
 
-/** Parts of the 1000-wide map drawing that can be shown. */
-export const MAP_VIEWS = {
-  world: { label: 'World', x: 62, y: 38, width: 900, height: 450 },
-  near: { label: 'Europe and Middle East', x: 395, y: 65, width: 300, height: 150 },
-};
+/** The part of the 1000-wide map drawing that is shown: the whole world. */
+export const MAP_FRAME = { x: 62, y: 38, width: 900, height: 450 };
 
 /** Rounds down to 1, 2 or 5 times a power of ten: 6.1 billion -> 5 billion */
 function roundDown(value) {

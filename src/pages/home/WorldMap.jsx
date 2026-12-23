@@ -3,7 +3,7 @@ import { useTooltip } from '../../components/Tooltip';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { COLORS, DIRECTIONS } from '../../lib/constants';
 import { formatAmount } from '../../lib/format';
-import { MAP_VIEWS, routePath, shapeColor } from '../../lib/map';
+import { MAP_FRAME, routePath, shapeColor } from '../../lib/map';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './WorldMap.css';
@@ -25,7 +25,7 @@ function MapShape({ shape, circleRadius, className, color, onClick, tooltipProps
   return <circle cx={cx} cy={cy} r={circleRadius} {...shared} />;
 }
 
-/** The marker and label over Lebanon. Sizes shrink with the view, so they look the same in each. */
+/** The marker and label over Lebanon, sized to the part of the map that is shown. */
 function LebanonMarker({ center: [x, y], scale }) {
   const isNarrow = useMediaQuery('(max-width: 699.98px)');
   const fontSize = (isNarrow ? 26 : 15) * scale;
@@ -61,7 +61,7 @@ function TradeRoute({ from, to, partner, scale }) {
   );
 }
 
-export function WorldMap({ view, partners, steps, shades, selectedCountryId, onSelectCountry }) {
+export function WorldMap({ partners, steps, shades, selectedCountryId, onSelectCountry }) {
   const { mapShapes, countryById, countryByIso2 } = useCustomsData();
   const { direction, metric } = useExplorer().filters;
   const tooltip = useTooltip();
@@ -76,7 +76,7 @@ export function WorldMap({ view, partners, steps, shades, selectedCountryId, onS
   const selectedShape = selectedIso2 && shapeOf(selectedIso2);
   const lebanon = shapeOf(LEBANON);
 
-  const { x, y, width, height } = MAP_VIEWS[view];
+  const { x, y, width, height } = MAP_FRAME;
   const scale = width / 1000;
   const isExport = direction === DIRECTIONS.EXPORTS;
 
@@ -121,7 +121,7 @@ export function WorldMap({ view, partners, steps, shades, selectedCountryId, onS
       <g>{smallPlaces.map(renderShape)}</g>
       {selectedShape && (
         <TradeRoute
-          key={`${selectedIso2}-${direction}-${view}`} // draws the line again when any of these change
+          key={`${selectedIso2}-${direction}`} // draws the line again when either of these changes
           from={isExport ? lebanon.center : selectedShape.center}
           to={isExport ? selectedShape.center : lebanon.center}
           partner={selectedShape.center}
