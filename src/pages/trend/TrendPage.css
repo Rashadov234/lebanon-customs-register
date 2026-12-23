@@ -1,7 +1,12 @@
-/* Title and the sentence that sums up the chart, then the search bars, then the chart */
+/* Title with the Value / Weight switch, the sentence that sums up the chart, the search bars */
+.trend__title-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
 .trend__filters {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr;
   align-items: start;
   gap: 10px;
   margin: 16px 0 18px;
@@ -20,13 +25,11 @@
   font-weight: 600;
 }
 
-@media (max-width: 860px) {
-  .trend__filters {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 @media (max-width: 560px) {
+  .trend__title-row {
+    flex-wrap: wrap;
+  }
+
   .trend__filters {
     grid-template-columns: 1fr;
   }

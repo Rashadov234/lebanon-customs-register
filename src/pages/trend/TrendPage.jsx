@@ -109,7 +109,10 @@ export function TrendPage() {
         {t('trend.lede', { from: FIRST_YEAR, to: PARTIAL_YEAR })}
       </PageHeader>
       <div className="card">
-        <h3 className="trend__headline">{isNarrowed ? narrowedTitle(trend, data) : title}</h3>
+        <div className="split-row trend__title-row">
+          <h3 className="trend__headline">{isNarrowed ? narrowedTitle(trend, data) : title}</h3>
+          <SegmentedControl options={METRIC_OPTIONS} value={filters.metric} onChange={setMetric} />
+        </div>
         {records && (
           <p className="finding trend__summary">
             {summarize(records, firstYear, filters.metric)}{' '}
@@ -122,7 +125,6 @@ export function TrendPage() {
             onChange={(id) => setTrend({ countryId: id, hsCode })}
           />
           <GoodSearch hsCode={hsCode} onChange={(code) => setTrend({ countryId, hsCode: code })} />
-          <SegmentedControl options={METRIC_OPTIONS} value={filters.metric} onChange={setMetric} />
         </div>
         {records ? (
           <>
