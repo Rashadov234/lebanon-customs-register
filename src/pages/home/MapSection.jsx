@@ -1,6 +1,5 @@
 import { SECTIONS } from '../../hooks/useHashRoute';
 import { usePartnerTotals } from '../../hooks/useTradeTotals';
-import { DIRECTION_TEXT } from '../../lib/constants';
 import { formatRoundAmount, truncate } from '../../lib/format';
 import { MAP_SHADES, NO_TRADE_COLOR, shadeSteps } from '../../lib/map';
 import { useCustomsData } from '../../state/CustomsDataContext';
@@ -8,22 +7,23 @@ import { useExplorer } from '../../state/ExplorerContext';
 import { MapSidebar } from './MapSidebar';
 import { WorldMap } from './WorldMap';
 import './MapSection.css';
+import { isArabic, t } from '../../i18n';
 
 /** What each shade on the map stands for. */
 function MapKey({ steps, shades, metric }) {
   const amounts = steps.map((step) => formatRoundAmount(step, metric));
   const labels = [
-    `Under ${amounts[0]}`,
-    `${amounts[0]}–${amounts[1]}`,
-    `${amounts[1]}–${amounts[2]}`,
-    `${amounts[2]}–${amounts[3]}`,
-    `${amounts[3]} or more`,
+    t('map.key.under', { amount: amounts[0] }),
+    t('map.key.range', { from: amounts[0], to: amounts[1] }),
+    t('map.key.range', { from: amounts[1], to: amounts[2] }),
+    t('map.key.range', { from: amounts[2], to: amounts[3] }),
+    t('map.key.orMore', { amount: amounts[3] }),
   ];
   return (
     <div className="map-key">
       <span>
         <i style={{ background: NO_TRADE_COLOR }} />
-        None
+        {t('map.key.none')}
       </span>
       {shades.map((shade, index) => (
         <span key={shade}>
@@ -49,14 +49,15 @@ export function MapSection() {
   const steps = shadeSteps(partners[0]?.total);
 
   function headline() {
-    if (!loadedPartners) return 'Fetching the register…';
-    if (!partners.length) return 'No records for this choice';
+    if (!loadedPartners) return t('common.loading');
+    if (!partners.length) return t('common.noRecords');
     const leader = countryById.get(partners[0].key).name;
+    const count = partners.length;
     if (hsCode) {
-      const good = goods.shortNameOf(hsCode).toLowerCase();
-      return `${leader} leads ${partners.length} partners in ${good}`;
+      const good = goods.shortNameOf(hsCode);
+      return t('map.headline.good', { leader, count, good: isArabic ? good : good.toLowerCase() });
     }
-    return `${leader} leads ${partners.length} ${DIRECTION_TEXT[filters.direction].partnersNoun}`;
+    return t(`map.headline.${filters.direction}`, { leader, count });
   }
 
   const selectCountry = (id) =>
@@ -66,8 +67,7 @@ export function MapSection() {
     <section className="section" id={SECTIONS.MAP}>
       <h2>{headline()}</h2>
       <p className="lede">
-        The darker a country, the more it trades with Lebanon. Click one to see its route and what
-        moves along it.
+        {t('map.lede')}
       </p>
       <div className="card map-section__grid">
         <div>

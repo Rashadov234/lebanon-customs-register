@@ -9,7 +9,6 @@ import { useChapterTotals } from '../../hooks/useTradeTotals';
 import {
   COLORS,
   DIRECTION_OPTIONS,
-  DIRECTION_TEXT,
   GOOD_KINDS,
   METRIC_OPTIONS,
   PARTIAL_YEAR,
@@ -20,6 +19,7 @@ import { firstYearOf } from '../../lib/records';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './CommoditiesPage.css';
+import { t } from '../../i18n';
 
 const SHOWN_ON_PHONES = 15;
 const PHONE = '(max-width: 900px)';
@@ -50,7 +50,10 @@ function KindCards({ kinds, total, metric, kindName }) {
           </span>
           <b className="kind-card__share number">{formatPercent(kind.total, total)}</b>
           <span className="kind-card__amount">
-            {formatAmount(kind.total, metric)}, {kind.chapterCount} chapters
+            {t('commodities.kindAmount', {
+              amount: formatAmount(kind.total, metric),
+              count: kind.chapterCount,
+            })}
           </span>
         </div>
       ))}
@@ -70,7 +73,7 @@ function ChapterRow({ rank, name, code, amount, share, width, isOpen, onOpen }) 
       <span className="chapter-row__name">
         <ColorDot color={kindOfGood(code).color} />
         <span>{name}</span>
-        <small>HS {code}</small>
+        <small>{t('common.hsCode', { code })}</small>
       </span>
       <span className="chapter-row__amount number">{amount}</span>
       <span className="chapter-row__share">{share}</span>
@@ -104,18 +107,22 @@ export function CommoditiesPage() {
     .map((chapter, index) => ({ ...chapter, rank: index + 1 }))
     .filter(({ key }) => !kindName || kindOfGood(key).name === kindName)
     .filter(
-      ({ key }) => !text || key.startsWith(text) || goods.nameOf(key).toLowerCase().includes(text),
+      ({ key }) =>
+        !text ||
+        key.startsWith(text) ||
+        `${goods.nameOf(key)} ${goods.englishNameOf(key)}`.toLowerCase().includes(text),
     );
   const isShortened = isPhone && !showsAll && !text && matches.length > SHOWN_ON_PHONES;
   const shown = isShortened ? matches.slice(0, SHOWN_ON_PHONES) : matches;
   const matchesTotal = matches.reduce((sum, chapter) => sum + chapter.total, 0);
 
   function headline() {
-    if (!chapters.length) return 'No records for this choice';
+    if (!chapters.length) return t('common.noRecords');
     const name = goods.nameOf(chapters[0].key);
+    // only the English sentence needs a verb that agrees with the name
     const verb = name.endsWith('s') ? 'are' : 'is';
     const share = formatPercent(chapters[0].total, total);
-    return `${name} ${verb} ${share} of everything ${DIRECTION_TEXT[filters.direction].pastTense}`;
+    return t(`commodities.headline.${filters.direction}`, { name, verb, share });
   }
 
   function open(code) {
@@ -124,15 +131,20 @@ export function CommoditiesPage() {
   }
 
   const summary = kindName
-    ? `${kindName}: ${matches.length} chapters, ${formatAmount(matchesTotal, filters.metric)}, ${formatPercent(matchesTotal, total)} of the total`
-    : `${chapters.length} chapters, ${formatAmount(total, filters.metric)} in all`;
+    ? t('commodities.summary.kind', {
+        kind: kindName,
+        count: matches.length,
+        amount: formatAmount(matchesTotal, filters.metric),
+        share: formatPercent(matchesTotal, total),
+      })
+    : t('commodities.summary.all', {
+        count: chapters.length,
+        amount: formatAmount(total, filters.metric),
+      });
 
   return (
     <main className="container page-view">
-      <PageHeader title="Commodities">
-        Every HS2 chapter, largest first. The cards split the total by kind of good, and the buttons
-        under them keep only one kind in the list. Pick a chapter to open it, then go on to HS4, HS6 and the final HS8 line.
-      </PageHeader>
+      <PageHeader title={t('commodities.title')}>{t('commodities.lede')}</PageHeader>
       <div className="commodities__controls">
         <SegmentedControl
           options={DIRECTION_OPTIONS}
@@ -143,7 +155,7 @@ export function CommoditiesPage() {
         <YearSelect
           year={filters.year}
           firstYear={firstYear}
-          allYearsLabel={`All years, ${firstYear}–${PARTIAL_YEAR}`}
+          allYearsLabel={t('common.allYears', { from: firstYear, to: PARTIAL_YEAR })}
           onChange={setYear}
         />
       </div>
@@ -171,8 +183,8 @@ export function CommoditiesPage() {
             <input
               className="field"
               type="search"
-              placeholder="Find a chapter by name or code"
-              aria-label="Find a chapter by name or code"
+              placeholder={t('commodities.find')}
+              aria-label={t('commodities.find')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -191,11 +203,13 @@ export function CommoditiesPage() {
                   onOpen={() => open(chapter.key)}
                 />
               ))}
-              {!shown.length && <p className="note chapter-rows__empty">No chapter matches.</p>}
+              {!shown.length && (
+                <p className="note chapter-rows__empty">{t('commodities.noMatch')}</p>
+              )}
             </div>
             {isShortened && (
               <button type="button" className="text-button" onClick={() => setShowsAll(true)}>
-                Show all {matches.length} chapters
+                {t('commodities.showAll', { count: matches.length })}
               </button>
             )}
           </div>
@@ -213,8 +227,7 @@ export function CommoditiesPage() {
                 </div>
               ) : (
                 <p className="note goods-explorer__placeholder">
-                  Pick a chapter from the list to see what is inside it, who it is traded with, and
-                  how it changed year by year.
+                  {t('commodities.placeholder')}
                 </p>
               )}
             </div>

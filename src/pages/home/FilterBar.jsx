@@ -4,6 +4,7 @@ import { DIRECTION_OPTIONS, METRIC_OPTIONS, PARTIAL_YEAR } from '../../lib/const
 import { firstYearOf } from '../../lib/records';
 import { useExplorer } from '../../state/ExplorerContext';
 import './FilterBar.css';
+import { t } from '../../i18n';
 
 /** The sticky bar that filters every section of the home page. */
 export function FilterBar() {
@@ -21,7 +22,7 @@ export function FilterBar() {
         <YearSelect
           year={filters.year}
           firstYear={firstYear}
-          allYearsLabel={`All years, ${firstYear}–${PARTIAL_YEAR}`}
+          allYearsLabel={t('common.allYears', { from: firstYear, to: PARTIAL_YEAR })}
           onChange={setYear}
         />
       </div>

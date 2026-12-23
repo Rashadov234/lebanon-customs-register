@@ -4,12 +4,12 @@ import { DetailHeader } from '../../components/DetailHeader';
 import { Flag } from '../../components/Flag';
 import { LoadingNote } from '../../components/LoadingNote';
 import { useCountryGoods } from '../../hooks/useTradeTotals';
-import { DIRECTION_TEXT } from '../../lib/constants';
 import { formatAmount } from '../../lib/format';
 import { firstYearOf, periodLabel } from '../../lib/records';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './MapSidebar.css';
+import { t } from '../../i18n';
 
 function CountrySummary({ countryId, hsCode, partners, onClose }) {
   const { countryById } = useCustomsData();
@@ -24,24 +24,22 @@ function CountrySummary({ countryId, hsCode, partners, onClose }) {
       <DetailHeader
         icon={<Flag index={country.flagIndex} width={36} />}
         title={country.name}
-        closeLabel="Back to all partners"
+        closeLabel={t('map.backToAll')}
         onClose={onClose}
       />
       <p className="map-sidebar__amount">{formatAmount(total, filters.metric)}</p>
       <p className="stats">
         <span>
-          {DIRECTION_TEXT[filters.direction].title},{' '}
+          {t(`direction.${filters.direction}.title`)},{' '}
           {periodLabel(filters, firstYearOf(filters, Boolean(hsCode)))}
         </span>
         {rank >= 0 && (
-          <span>
-            No. <b>{rank + 1}</b> of {partners.length}
-          </span>
+          <span>{t('common.rank', { rank: rank + 1, count: partners.length })}</span>
         )}
       </p>
       {!hsCode && (
         <>
-          <h4>What moves on this route</h4>
+          <h4>{t('map.route')}</h4>
           {goodsTotals ? (
             <GoodBars
               key={countryId}
@@ -61,7 +59,7 @@ function CountrySummary({ countryId, hsCode, partners, onClose }) {
           className="pill pill--accent"
           onClick={() => openDetail({ countryId, hsCode })}
         >
-          Full details
+          {t('common.fullDetails')}
         </button>
       </div>
     </>
@@ -75,7 +73,10 @@ function PartnerList({ partners, hsCode, onSelectCountry }) {
 
   const text = query.trim().toLowerCase();
   const matches = text
-    ? partners.filter(({ key }) => countryById.get(key).name.toLowerCase().includes(text))
+    ? partners.filter(({ key }) => {
+        const { name, englishName } = countryById.get(key);
+        return `${name} ${englishName}`.toLowerCase().includes(text);
+      })
     : partners;
 
   return (
@@ -84,15 +85,15 @@ function PartnerList({ partners, hsCode, onSelectCountry }) {
         <input
           className="field"
           type="search"
-          placeholder="Find a country"
-          aria-label="Find a country"
+          placeholder={t('map.find')}
+          aria-label={t('map.find')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
       {text && matches.length > 0 && (
         <p className="note map-sidebar__count">
-          {matches.length} of {partners.length} partners
+          {t('map.matchCount', { count: matches.length, total: partners.length })}
         </p>
       )}
       {matches.length ? (
@@ -105,7 +106,7 @@ function PartnerList({ partners, hsCode, onSelectCountry }) {
         />
       ) : (
         <p className="note map-sidebar__empty">
-          {text ? 'No partner matches.' : 'Nothing recorded for this choice.'}
+          {text ? t('map.noMatch') : t('common.nothingRecorded')}
         </p>
       )}
     </>

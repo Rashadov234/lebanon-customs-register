@@ -1,6 +1,7 @@
 /** Helpers for register rows: { key, imports, exports, importsKg, exportsKg } */
-import { formatHsCode, formatYear } from '../../lib/format';
+import { formatYear } from '../../lib/format';
 import { REGISTER_VIEWS } from '../../state/ExplorerContext';
+import { t } from '../../i18n';
 
 /** True when each row is a good, so the view is an HS level and the row key an HS code. */
 export const showsGoods = (view) => typeof view === 'number';
@@ -24,23 +25,7 @@ export function sortRows(rows, { sortBy, sortDescending, nameOfRow }) {
 }
 
 const LABEL_HEADINGS = {
-  [REGISTER_VIEWS.PARTNERS]: 'Partner',
-  [REGISTER_VIEWS.YEARS]: 'Year',
+  [REGISTER_VIEWS.PARTNERS]: t('register.column.partner'),
+  [REGISTER_VIEWS.YEARS]: t('register.column.year'),
 };
-export const labelHeading = (view) => LABEL_HEADINGS[view] ?? 'Good';
-
-/** Tab-separated text that pastes into Excel or Google Sheets as columns. */
-export function rowsToText(rows, view, nameOfRow) {
-  const withCode = showsGoods(view);
-  const amountHeadings = ['Imports USD', 'Exports USD', 'Imports kg', 'Exports kg'];
-  const lines = rows.map(({ key, imports, exports, importsKg, exportsKg }) => [
-    ...(withCode ? [formatHsCode(key)] : []),
-    nameOfRow(key),
-    imports,
-    exports,
-    importsKg,
-    exportsKg,
-  ]);
-  const headings = [...(withCode ? ['Code'] : []), 'Name', ...amountHeadings];
-  return [headings, ...lines].map((cells) => cells.join('\t')).join('\n');
-}
+export const labelHeading = (view) => LABEL_HEADINGS[view] ?? t('register.column.good');

@@ -7,12 +7,13 @@ import { useCustomsData } from '../../state/CustomsDataContext';
 import { REGISTER_VIEWS } from '../../state/ExplorerContext';
 import { labelHeading, showsGoods } from './registerRows';
 import './RegisterTable.css';
+import { t } from '../../i18n';
 
 const AMOUNT_COLUMNS = [
-  { field: 'imports', heading: 'Imports, $' },
-  { field: 'exports', heading: 'Exports, $' },
-  { field: 'importsKg', heading: 'Imports, kg' },
-  { field: 'exportsKg', heading: 'Exports, kg' },
+  { field: 'imports', heading: t('register.column.imports') },
+  { field: 'exports', heading: t('register.column.exports') },
+  { field: 'importsKg', heading: t('register.column.importsKg') },
+  { field: 'exportsKg', heading: t('register.column.exportsKg') },
 ];
 
 const formatCell = (amount) => (amount ? formatNumber(amount) : '–');
@@ -55,7 +56,7 @@ export function RegisterTable({ rows, allRows, view, nameOfRow, sorting, onOpenR
           <tr>
             {hasCodes && (
               <SortableHeading column="code" sorting={sorting}>
-                HS code
+                {t('register.column.code')}
               </SortableHeading>
             )}
             <SortableHeading column="name" sorting={sorting}>
@@ -71,7 +72,7 @@ export function RegisterTable({ rows, allRows, view, nameOfRow, sorting, onOpenR
         <tbody>
           <tr className="register-table__total">
             {hasCodes && <td />}
-            <td>Total</td>
+            <td>{t('register.total')}</td>
             <AmountCells row={total ?? {}} />
           </tr>
           {rows.map((row) => (

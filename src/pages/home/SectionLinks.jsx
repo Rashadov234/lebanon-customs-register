@@ -1,5 +1,6 @@
 import { SECTIONS } from '../../hooks/useHashRoute';
 import './SectionLinks.css';
+import { t } from '../../i18n';
 
 /** Every icon is drawn in a 24 x 24 box. */
 const ICON = {
@@ -14,7 +15,7 @@ const ICON = {
 const LINKS = [
   {
     section: SECTIONS.PARTNERS,
-    label: 'Partners',
+    label: t('sections.partners'),
     icon: (
       <svg {...ICON} viewBox="0 -1 24 24" strokeWidth="2.2">
         <path d="M2 4c6 0 5 7 10 7s4-7 10-7M2 18c6 0 5-7 10-7s4 7 10 7M2 11h20" />
@@ -23,7 +24,7 @@ const LINKS = [
   },
   {
     section: SECTIONS.MAP,
-    label: 'Map',
+    label: t('sections.map'),
     icon: (
       <svg {...ICON} viewBox="-1 -1 24 24" strokeWidth="2">
         <circle cx="11" cy="11" r="8.5" />
@@ -34,7 +35,7 @@ const LINKS = [
 ];
 
 export const SectionLinks = () => (
-  <nav className="container section-links" aria-label="Sections">
+  <nav className="container section-links" aria-label={t('nav.sections')}>
     {LINKS.map(({ section, label, icon }) => (
       <a key={section} className="section-link" href={`#${section}`}>
         <span className="section-link__title">{label}</span>

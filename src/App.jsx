@@ -10,6 +10,7 @@ import { RegisterPage } from './pages/register/RegisterPage';
 import { TrendPage } from './pages/trend/TrendPage';
 import { useCustomsData } from './state/CustomsDataContext';
 import { useExplorer } from './state/ExplorerContext';
+import { t } from './i18n';
 
 const PAGE_COMPONENTS = {
   [PAGES.REGISTER]: RegisterPage,
@@ -48,7 +49,7 @@ export function App() {
       <SiteStrip />
       {error && (
         <p className="container finding">
-          The customs data did not load. Reload the page to try again.
+          {t('site.dataError')}
         </p>
       )}
       {/* Activity hides a page without losing its state, so going back finds it as it was. */}

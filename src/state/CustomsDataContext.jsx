@@ -8,7 +8,14 @@ import {
   decodePartnerHeadingWeights,
   decodeYearRow,
 } from '../lib/decode';
+import { isArabic } from '../i18n';
 import { createGoodsCatalog } from '../lib/goods';
+import {
+  localizeBarelyTraded,
+  localizeCountries,
+  localizeGoods,
+  localizeMapShapes,
+} from '../lib/names';
 import { isInside } from '../lib/records';
 import { useExplorer } from './ExplorerContext';
 
@@ -25,7 +32,10 @@ const toYearRecords = (owners, fieldsOf) =>
 const sumAllYears = (records) =>
   records.reduce((total, { imports, exports }) => total + imports + exports, 0);
 
-function prepareCoreData([meta, countries, chapters, headings, mapShapes, barelyTraded]) {
+function prepareCoreData([meta, rawCountries, rawChapters, rawHeadings, rawShapes, rawPlaces, names]) {
+  const countries = localizeCountries(rawCountries);
+  const chapters = localizeGoods(rawChapters, names?.chapters);
+  const headings = localizeGoods(rawHeadings, names?.headings);
   return {
     flagSprite: meta.flagSprite,
     registerFiles: meta.registerFiles,
@@ -37,8 +47,8 @@ function prepareCoreData([meta, countries, chapters, headings, mapShapes, barely
       ...heading,
       allTimeTotal: sumAllYears(heading.years.map(decodeYearRow)),
     })),
-    mapShapes,
-    barelyTraded,
+    mapShapes: localizeMapShapes(rawShapes),
+    barelyTraded: localizeBarelyTraded(rawPlaces),
     /** Lebanon's totals: one record per year. */
     yearRecords: meta.yearTotals.map(decodeYearRow),
     /** country x year, from 2011 */
@@ -55,6 +65,8 @@ const CORE_FILES = [
   'headings.json',
   'map-shapes.json',
   'barely-traded.json',
+  // Arabic names of chapters and headings, only on Arabic pages
+  ...(isArabic ? ['ar/goods-names.json'] : []),
 ];
 
 export function CustomsDataProvider({ children }) {

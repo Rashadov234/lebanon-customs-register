@@ -5,6 +5,7 @@ import { REGISTER_VIEWS } from '../../state/ExplorerContext';
 import { showsGoods } from './registerRows';
 import { RowIcon } from './RegisterTable';
 import './RegisterCards.css';
+import { t } from '../../i18n';
 
 /** The register as a grid of cards. */
 export function RegisterCards({ rows, view, nameOfRow, onOpenRow }) {
@@ -13,7 +14,9 @@ export function RegisterCards({ rows, view, nameOfRow, onOpenRow }) {
 
   function groupLabel(key) {
     if (isYears) return '';
-    if (showsGoods(view)) return `HS ${formatHsCode(key)} · ${kindOfGood(key).name}`;
+    if (showsGoods(view)) {
+      return `${t('common.hsCode', { code: formatHsCode(key) })} · ${kindOfGood(key).name}`;
+    }
     return countryById.get(key).region;
   }
 
@@ -27,7 +30,8 @@ export function RegisterCards({ rows, view, nameOfRow, onOpenRow }) {
           </span>
           <small>{groupLabel(key)}</small>
           <small>
-            In <b className="number">${formatNumber(imports)}</b> &nbsp; Out{' '}
+            {t('common.in')} <b className="number">${formatNumber(imports)}</b> &nbsp;{' '}
+            {t('common.out')}{' '}
             <b className="number">${formatNumber(exports)}</b>
           </small>
         </button>

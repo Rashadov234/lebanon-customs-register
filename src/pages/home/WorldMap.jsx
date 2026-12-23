@@ -7,14 +7,15 @@ import { MAP_FRAME, routePath, shapeColor } from '../../lib/map';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './WorldMap.css';
+import { t } from '../../i18n';
 
 const LEBANON = 'LB';
 const DR_CONGO = 'CD';
 
 /** Tooltip text for a place without a total. */
 function missingText(iso2) {
-  if (iso2 === DR_CONGO) return 'no entry under this name';
-  return iso2 ? 'no records' : 'not listed separately';
+  if (iso2 === DR_CONGO) return t('map.noEntry');
+  return iso2 ? t('map.noRecords') : t('map.notListed');
 }
 
 /** One country, or a small circle for a place too small to draw. */
@@ -42,10 +43,11 @@ function LebanonMarker({ center: [x, y], scale }) {
       <text
         x={x + 8 * scale}
         y={y + fontSize * 0.35}
+        textAnchor="start"
         fontSize={fontSize}
         strokeWidth={4 * scale}
       >
-        Lebanon
+        {t('common.lebanon')}
       </text>
     </g>
   );
@@ -100,7 +102,7 @@ export function WorldMap({ partners, steps, shades, selectedCountryId, onSelectC
         className={classNames.filter(Boolean).join(' ')}
         color={shapeColor(iso2, total, steps, shades)}
         onClick={isClickable ? () => onSelectCountry(country.id) : undefined}
-        tooltipProps={tooltip(isLebanon ? 'Lebanon' : `${country?.name ?? name}: ${amount}`)}
+        tooltipProps={tooltip(isLebanon ? t('common.lebanon') : `${country?.name ?? name}: ${amount}`)}
       />
     );
   }
@@ -115,7 +117,7 @@ export function WorldMap({ partners, steps, shades, selectedCountryId, onSelectC
       className="world-map"
       viewBox={`${x} ${y} ${width} ${height}`}
       role="img"
-      aria-label="World map shaded by trade with Lebanon. The list beside it has the same figures"
+      aria-label={t('map.label')}
     >
       <g>{countries.map(renderShape)}</g>
       <g>{smallPlaces.map(renderShape)}</g>

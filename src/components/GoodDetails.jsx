@@ -3,7 +3,7 @@ import {
   usePartnerTotals,
   useYearRecords,
 } from '../hooks/useTradeTotals';
-import { DEEPEST_HS_LEVEL, DIRECTION_TEXT } from '../lib/constants';
+import { DEEPEST_HS_LEVEL } from '../lib/constants';
 import { formatAmount, formatHsCode, truncate } from '../lib/format';
 import { parentCodes } from '../lib/goods';
 import { firstYearOf, periodLabel, sumRecords } from '../lib/records';
@@ -15,6 +15,7 @@ import { InOutStats } from './InOutStats';
 import { LoadingNote } from './LoadingNote';
 import { YearBars } from './YearBars';
 import './GoodDetails.css';
+import { t } from '../i18n';
 
 /** "Vehicles › Cars › HS 8703.23" */
 function GoodBreadcrumb({ hsCode, onSelectGood }) {
@@ -31,7 +32,7 @@ function GoodBreadcrumb({ hsCode, onSelectGood }) {
           <span>›</span>
         </span>
       ))}
-      <span>HS {formatHsCode(hsCode)}</span>
+      <span>{t('common.hsCode', { code: formatHsCode(hsCode) })}</span>
     </div>
   );
 }
@@ -55,7 +56,7 @@ export function GoodDetails({ hsCode, isWide = false, onSelectGood, onClose }) {
 
   const yearByYear = (
     <>
-      <h4>Year by year</h4>
+      <h4>{t('common.yearByYear')}</h4>
       <YearBars records={records} firstYear={firstYear} />
     </>
   );
@@ -70,7 +71,10 @@ export function GoodDetails({ hsCode, isWide = false, onSelectGood, onClose }) {
       />
       <div className="stats">
         <span>
-          HS {formatHsCode(hsCode)}, {periodLabel(filters, firstYear)}
+          {t('good.codeAndPeriod', {
+            code: formatHsCode(hsCode),
+            period: periodLabel(filters, firstYear),
+          })}
         </span>
         <InOutStats records={records} isDetailed={isDetailed} />
       </div>
@@ -80,7 +84,7 @@ export function GoodDetails({ hsCode, isWide = false, onSelectGood, onClose }) {
         <div>
           {hasContents ? (
             <>
-              <h4>Inside, at HS{hsCode.length + 2}</h4>
+              <h4>{t('good.inside', { level: hsCode.length + 2 })}</h4>
               {contents ? (
                 <GoodBars
                   key={hsCode}
@@ -98,8 +102,8 @@ export function GoodDetails({ hsCode, isWide = false, onSelectGood, onClose }) {
         </div>
         <div>
           <h4>
-            {DIRECTION_TEXT[filters.direction].partnersHeading}
-            {partners && `, ${partners.length} partners`}
+            {t(`direction.${filters.direction}.partnersHeading`)}
+            {partners && t('good.partnerCount', { count: partners.length })}
           </h4>
           {partners ? (
             <CountryBars
@@ -117,13 +121,13 @@ export function GoodDetails({ hsCode, isWide = false, onSelectGood, onClose }) {
 
       <div className="actions">
         <button type="button" className="pill" onClick={() => openInRegister({ hsCode })}>
-          Open in the register
+          {t('common.openInRegister')}
         </button>
         <button type="button" className="pill" onClick={() => traceTrend({ hsCode })}>
-          Trace the trend
+          {t('common.traceTrend')}
         </button>
         <button type="button" className="pill" onClick={() => showOnMap(hsCode)}>
-          Show on the map
+          {t('common.showOnMap')}
         </button>
       </div>
     </>

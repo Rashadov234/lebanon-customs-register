@@ -1,5 +1,6 @@
 .year-columns {
   overflow-x: auto;
+  direction: ltr; /* years run left to right in Arabic too, and scrollLeft keeps its meaning */
 }
 
 .year-columns svg {

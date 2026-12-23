@@ -2,3 +2,26 @@
   height: 28px;
   background: var(--ink);
 }
+
+.site-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.site-strip__language {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.site-strip__language:hover,
+.site-strip__language:focus-visible {
+  background: rgb(255 255 255 / 0.16);
+}

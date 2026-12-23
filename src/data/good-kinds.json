@@ -1,8 +1,38 @@
 [
-  { "name": "Food & drink", "color": "#57b384", "lastChapter": 24 },
-  { "name": "Fuels & minerals", "color": "#f59e0b", "lastChapter": 27 },
-  { "name": "Chemicals, medicines, plastics", "color": "#9a89cf", "lastChapter": 40 },
-  { "name": "Textiles, wood, paper", "color": "#c25b5b", "lastChapter": 67 },
-  { "name": "Metals, stone, gems", "color": "#4a6fb5", "lastChapter": 83 },
-  { "name": "Machines, vehicles, other", "color": "#0c9fc1", "lastChapter": 99 }
+  {
+    "name": "Food & drink",
+    "color": "#57b384",
+    "lastChapter": 24,
+    "nameAr": "الأغذية والمشروبات"
+  },
+  {
+    "name": "Fuels & minerals",
+    "color": "#f59e0b",
+    "lastChapter": 27,
+    "nameAr": "الوقود والمعادن الخام"
+  },
+  {
+    "name": "Chemicals, medicines, plastics",
+    "color": "#9a89cf",
+    "lastChapter": 40,
+    "nameAr": "الكيماويات والأدوية واللدائن"
+  },
+  {
+    "name": "Textiles, wood, paper",
+    "color": "#c25b5b",
+    "lastChapter": 67,
+    "nameAr": "المنسوجات والخشب والورق"
+  },
+  {
+    "name": "Metals, stone, gems",
+    "color": "#4a6fb5",
+    "lastChapter": 83,
+    "nameAr": "المعادن والأحجار والأحجار الكريمة"
+  },
+  {
+    "name": "Machines, vehicles, other",
+    "color": "#0c9fc1",
+    "lastChapter": 99,
+    "nameAr": "الآلات والمركبات وغيرها"
+  }
 ]

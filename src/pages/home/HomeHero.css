@@ -56,6 +56,10 @@
   background: linear-gradient(to right, var(--strip-color, #0c9fc1), transparent);
 }
 
+[dir='rtl'] .page-link::before {
+  background: linear-gradient(to left, var(--strip-color, #0c9fc1), transparent);
+}
+
 .page-link:hover,
 .page-link:focus-visible {
   border-color: var(--strip-color);

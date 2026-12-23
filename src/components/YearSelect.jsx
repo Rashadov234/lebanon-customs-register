@@ -1,5 +1,6 @@
 import { PARTIAL_YEAR } from '../lib/constants';
 import { formatYear } from '../lib/format';
+import { t } from '../i18n';
 
 /** A year menu, newest first, with a choice for all years. */
 export function YearSelect({ year, firstYear, allYearsLabel, onChange }) {
@@ -8,7 +9,7 @@ export function YearSelect({ year, firstYear, allYearsLabel, onChange }) {
   return (
     <select
       className="field"
-      aria-label="Year"
+      aria-label={t('common.year')}
       value={year ?? ''}
       onChange={(event) => onChange(event.target.value ? Number(event.target.value) : null)}
     >

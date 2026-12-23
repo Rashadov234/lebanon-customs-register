@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useCountryGoods, usePartnerTotals, useYearRecords } from '../hooks/useTradeTotals';
-import { DIRECTION_TEXT, FIRST_DETAILED_YEAR, HS_LEVELS } from '../lib/constants';
+import { FIRST_DETAILED_YEAR, HS_LEVELS } from '../lib/constants';
 import { formatAmount, formatPercent } from '../lib/format';
 import { firstYearOf, periodLabel } from '../lib/records';
 import { useCustomsData } from '../state/CustomsDataContext';
@@ -12,6 +12,7 @@ import { InOutStats } from './InOutStats';
 import { LoadingNote } from './LoadingNote';
 import { YearBars } from './YearBars';
 import './CountryDetails.css';
+import { t } from '../i18n';
 
 const LevelPicker = ({ level, onChange }) => (
   <div className="level-picker">
@@ -38,7 +39,6 @@ export function CountryDetails({ countryId, onClose }) {
   const goodsTotals = useCountryGoods(countryId, level);
 
   const country = countryById.get(countryId);
-  const text = DIRECTION_TEXT[filters.direction];
   const firstYear = firstYearOf(filters);
   const rank = partners.findIndex(({ key }) => key === countryId);
   const total = rank < 0 ? 0 : partners[rank].total;
@@ -54,26 +54,25 @@ export function CountryDetails({ countryId, onClose }) {
       <p className="headline-amount">{formatAmount(total, filters.metric)}</p>
       <div className="stats">
         <span>
-          {text.title}, {periodLabel(filters, firstYear)}
+          {t(`direction.${filters.direction}.title`)}, {periodLabel(filters, firstYear)}
         </span>
         {rank >= 0 && (
           <>
-            <span>
-              No. <b>{rank + 1}</b> of {partners.length}
-            </span>
-            <span>
-              <b>{formatPercent(total, totalOfAll)}</b> of the total
-            </span>
+            <span>{t('common.rank', { rank: rank + 1, count: partners.length })}</span>
+            <span>{t('common.shareOfTotal', { share: formatPercent(total, totalOfAll) })}</span>
           </>
         )}
         <InOutStats records={yearRecords} />
       </div>
 
-      <h4>Year by year</h4>
+      <h4>{t('common.yearByYear')}</h4>
       <YearBars records={yearRecords} firstYear={firstYear} />
 
       <h4>
-        Goods {text.goodsVerb} {country.name}, {periodLabel(filters, FIRST_DETAILED_YEAR)}
+        {t(`country.goods.${filters.direction}`, {
+          country: country.name,
+          period: periodLabel(filters, FIRST_DETAILED_YEAR),
+        })}
       </h4>
       <LevelPicker level={level} onChange={setLevel} />
       {goodsTotals ? (
@@ -89,10 +88,10 @@ export function CountryDetails({ countryId, onClose }) {
 
       <div className="actions">
         <button type="button" className="pill" onClick={() => openInRegister({ countryId })}>
-          Open in the register
+          {t('common.openInRegister')}
         </button>
         <button type="button" className="pill" onClick={() => traceTrend({ countryId })}>
-          Trace the trend
+          {t('common.traceTrend')}
         </button>
       </div>
     </>

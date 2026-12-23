@@ -18,6 +18,7 @@ import { useCustomsData, usePartnerHeadingValues } from '../../state/CustomsData
 import { useExplorer } from '../../state/ExplorerContext';
 import { describePlace } from './places';
 import './PlaceCard.css';
+import { t } from '../../i18n';
 
 const GOODS_SHOWN = 6;
 const ALL_TRADE_IN_DOLLARS = { direction: DIRECTIONS.BOTH, metric: METRICS.VALUE, year: null };
@@ -52,7 +53,7 @@ export function PlaceCard({ place, onClose }) {
         icon={place.flagIndex >= 0 && <Flag index={place.flagIndex} width={40} />}
         title={place.name}
         subtitle={place.status}
-        amount={total ? formatAmount(total) : 'Nothing'}
+        amount={total ? formatAmount(total) : t('barely.nothing')}
         onClose={onClose}
       />
       {total > 0 && (
@@ -61,19 +62,17 @@ export function PlaceCard({ place, onClose }) {
             {FIRST_YEAR}–{LAST_FULL_YEAR}
           </span>
           <span>
-            In <b>{formatAmount(place.imports)}</b>
+            {t('common.in')} <b>{formatAmount(place.imports)}</b>
           </span>
           <span>
-            Out <b>{formatAmount(place.exports)}</b>
+            {t('common.out')} <b>{formatAmount(place.exports)}</b>
           </span>
         </div>
       )}
       <p className="place-card__text">{describePlace(place)}</p>
       {mainGoods.length > 0 && (
         <>
-          <h4>
-            Main goods, {FIRST_DETAILED_YEAR}–{LAST_FULL_YEAR}
-          </h4>
+          <h4>{t('barely.mainGoods', { from: FIRST_DETAILED_YEAR, to: LAST_FULL_YEAR })}</h4>
           <div className="bar-list">
             {mainGoods.map(({ key: hsCode, total: goodTotal }) => (
               <button

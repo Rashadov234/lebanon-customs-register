@@ -16,6 +16,7 @@ import {
   METRICS,
   PARTIAL_YEAR,
 } from './constants';
+import { formatYear } from './format';
 
 /** The one number a record stands for under the current direction and metric. */
 export function amountOf(record, { direction, metric }) {
@@ -37,8 +38,7 @@ export const activeYear = ({ year }, firstYear) => (year && year >= firstYear ? 
 /** Label for the period on show: "2024", "2026 (partial)" or "2016–2026". */
 export function periodLabel(filters, firstYear) {
   const year = activeYear(filters, firstYear);
-  if (!year) return `${firstYear}–${PARTIAL_YEAR}`;
-  return year === PARTIAL_YEAR ? `${year} (partial)` : String(year);
+  return year ? formatYear(year) : `${firstYear}–${PARTIAL_YEAR}`;
 }
 
 export const recordsInYear = (records, year) =>

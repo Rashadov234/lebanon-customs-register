@@ -1,0 +1,23 @@
+{
+  "_comment": "Arabic names for register lines and map places that have no standard country code. Countries with a code take their Arabic name from the browser.",
+  "byCode": {
+    "ARS": "مؤن الطائرات",
+    "DFA": "السوق الحرة - المطار",
+    "FZ": "المنطقة الحرة",
+    "LRG": "بضائع معادة إلى لبنان",
+    "MIS": "متفرقات (رمز MIS)",
+    "NTZ": "المنطقة المحايدة",
+    "SHS": "مؤن السفن",
+    "WRH": "المستودعات",
+    "XL": "بضائع معادة إلى لبنان",
+    "XM": "متفرقات (رمز XM)",
+    "XP": "محميات وأقاليم",
+    "XS": "مخازن السفن",
+    "XW": "المستودعات الجمركية"
+  },
+  "byName": {
+    "Northern Cyprus": "شمال قبرص",
+    "Kosovo": "كوسوفو",
+    "Somaliland": "أرض الصومال"
+  }
+}

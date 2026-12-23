@@ -22,25 +22,20 @@ import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import { YearHighlights } from './YearHighlights';
 import './TrendPage.css';
+import { t } from '../../i18n';
 
 const NOTES = {
-  [METRICS.VALUE]: `${PARTIAL_YEAR} is a partial year.`,
-  [METRICS.WEIGHT]: `Weights start in ${FIRST_DETAILED_YEAR}.`,
+  [METRICS.VALUE]: t('trend.note.value', { year: PARTIAL_YEAR }),
+  [METRICS.WEIGHT]: t('trend.note.weight', { year: FIRST_DETAILED_YEAR }),
 };
 
 /** The headline for all of Lebanon's trade: its steepest fall in imports, and the recovery. */
 function overviewTitle(fall, metric) {
-  if (!fall) return 'Imports and exports, year by year';
+  if (!fall) return t('trend.title.none');
   const { year, share, before, recoveredIn } = fall;
-  const percent = `${Math.round(share * 100)}%`;
-  if (metric === METRICS.WEIGHT) {
-    return recoveredIn
-      ? `Imports by weight fell ${percent} in ${year} and passed their ${before} level again in ${recoveredIn}`
-      : `Imports still weigh less than before the ${year} collapse`;
-  }
-  return recoveredIn
-    ? `Imports fell ${percent} in ${year} and only passed their ${before} level in ${recoveredIn}`
-    : `Imports fell ${percent} in ${year} and are still below their ${before} level`;
+  const values = { percent: `${Math.round(share * 100)}%`, year, before, recovered: recoveredIn };
+  const kind = metric === METRICS.WEIGHT ? 'weight' : 'value';
+  return t(`trend.title.${kind}.${recoveredIn ? 'recovered' : 'notRecovered'}`, values);
 }
 
 /** One or two sentences that sum up the chart. */
@@ -50,7 +45,7 @@ function summarize(records, firstYear, metric) {
     shown.reduce((sum, record) => sum + amountOf(record, { direction, metric }), 0);
   const imports = totalOf(DIRECTIONS.IMPORTS);
   const exports = totalOf(DIRECTIONS.EXPORTS);
-  if (!imports && !exports) return 'Nothing recorded for this choice.';
+  if (!imports && !exports) return t('common.nothingRecorded');
 
   const isMostlyImports = imports >= exports;
   const larger = {
@@ -61,11 +56,19 @@ function summarize(records, firstYear, metric) {
     amountOf(record, larger) > amountOf(best, larger) ? record : best,
   );
   const sentences = [
-    `${formatAmount(imports, metric)} came in and ${formatAmount(exports, metric)} went out over ${firstYear}–${PARTIAL_YEAR}.`,
-    `${isMostlyImports ? 'Imports' : 'Exports'} peaked in ${peak.year}, at ${formatAmount(amountOf(peak, larger), metric)}.`,
+    t('trend.summary', {
+      imports: formatAmount(imports, metric),
+      exports: formatAmount(exports, metric),
+      from: firstYear,
+      to: PARTIAL_YEAR,
+    }),
+    t(`trend.peak.${larger.direction}`, {
+      year: peak.year,
+      amount: formatAmount(amountOf(peak, larger), metric),
+    }),
   ];
   if (firstYear === FIRST_YEAR) {
-    sentences.push(`Exports from ${FIRST_DETAILED_YEAR} leave out re-exports.`);
+    sentences.push(t('trend.reexports', { year: FIRST_DETAILED_YEAR }));
   }
   return sentences.join(' ');
 }
@@ -74,9 +77,9 @@ function summarize(records, firstYear, metric) {
 function narrowedTitle({ countryId, hsCode }, { countryById, goods }) {
   const country = countryId != null ? countryById.get(countryId).name : null;
   const good = hsCode ? goods.plainName(hsCode) : null;
-  if (country && good) return `${good} traded with ${country}, year by year`;
-  if (country) return `Trade with ${country}, year by year`;
-  return `Trade in ${good}, year by year`;
+  if (country && good) return t('trend.title.pair', { good, country });
+  if (country) return t('trend.title.country', { country });
+  return t('trend.title.good', { good });
 }
 
 /**
@@ -102,10 +105,8 @@ export function TrendPage() {
 
   return (
     <main className="container page-view">
-      <PageHeader title="Trace a trend">
-        What came in and what went out each year, {FIRST_YEAR} to {PARTIAL_YEAR}. Leave both boxes
-        empty for all of Lebanon’s trade, or narrow it to one partner, one good, or that good with
-        that partner.
+      <PageHeader title={t('trend.title')}>
+        {t('trend.lede', { from: FIRST_YEAR, to: PARTIAL_YEAR })}
       </PageHeader>
       <div className="card">
         <div className="trend__filters">
@@ -121,7 +122,7 @@ export function TrendPage() {
           <>
             <p className="finding trend__summary">
               {summarize(records, firstYear, filters.metric)}{' '}
-              {isNarrowed ? note : `${note} Click a year to deal out what drove it.`}
+              {isNarrowed ? note : `${note} ${t('trend.clickYear')}`}
             </p>
             <Legend items={YEAR_COLUMNS_LEGEND} />
             <YearColumns

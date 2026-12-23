@@ -1,32 +1,97 @@
 {
   "sizeBands": [
-    { "title": "No entry", "min": 0, "max": 0 },
-    { "title": "Under $1K", "min": 0, "max": 1000 },
-    { "title": "$1K to $10K", "min": 1000, "max": 10000 },
-    { "title": "$10K to $100K", "min": 10000, "max": 100000 },
-    { "title": "$100K to $1M", "min": 100000, "max": 1000000 }
+    {
+      "title": "No entry",
+      "min": 0,
+      "max": 0,
+      "titleAr": "لا قيد"
+    },
+    {
+      "title": "Under $1K",
+      "min": 0,
+      "max": 1000,
+      "titleAr": "أقل من ألف دولار"
+    },
+    {
+      "title": "$1K to $10K",
+      "min": 1000,
+      "max": 10000,
+      "titleAr": "من ألف إلى 10 آلاف دولار"
+    },
+    {
+      "title": "$10K to $100K",
+      "min": 10000,
+      "max": 100000,
+      "titleAr": "من 10 آلاف إلى 100 ألف دولار"
+    },
+    {
+      "title": "$100K to $1M",
+      "min": 100000,
+      "max": 1000000,
+      "titleAr": "من 100 ألف دولار إلى مليون"
+    }
   ],
   "leftOut": [
     {
       "title": "Antigua and Barbuda, Botswana, French Southern Territories",
-      "reason": "The portal’s “barely trade” page lists them under $1M, but its full register shows $1.3M, $1.1M and $1.4M."
+      "reason": "The portal’s “barely trade” page lists them under $1M, but its full register shows $1.3M, $1.1M and $1.4M.",
+      "titleAr": "أنتيغوا وباربودا، بوتسوانا، أقاليم ما وراء البحار الجنوبية الفرنسية",
+      "reasonAr": "تذكرها صفحة «التجارة شبه المعدومة» في البوابة بأقل من مليون دولار، لكن سجلها الكامل يُظهر 1.3 و1.1 و1.4 مليون دولار."
     },
     {
       "title": "Democratic Republic of the Congo",
-      "reason": "The portal marks it as having no records. In fact $867K sits under its old name, Zaire, nearly all of it exports in 2011. After 2011 the register has a single “Congo” entry and does not say which Congo it means, so a total for this country cannot be given."
+      "reason": "The portal marks it as having no records. In fact $867K sits under its old name, Zaire, nearly all of it exports in 2011. After 2011 the register has a single “Congo” entry and does not say which Congo it means, so a total for this country cannot be given.",
+      "titleAr": "جمهورية الكونغو الديمقراطية",
+      "reasonAr": "تصنّفها البوابة بلا أي سجلات. والواقع أن 867 ألف دولار مسجّلة باسمها القديم، زائير، ومعظمها صادرات في 2011. وبعد 2011 لا يحمل السجل سوى قيد واحد باسم «الكونغو» دون تحديد أي كونغو يقصد، لذا لا يمكن إعطاء مجموع لهذه الدولة."
     },
     {
       "title": "Neutral Zone",
-      "reason": "Listed by the portal as a partner, but it is a customs label, not a country. It holds $25K."
+      "reason": "Listed by the portal as a partner, but it is a customs label, not a country. It holds $25K.",
+      "titleAr": "المنطقة المحايدة",
+      "reasonAr": "تذكرها البوابة كشريك، لكنها تسمية جمركية وليست دولة. ويبلغ مجموعها 25 ألف دولار."
     }
   ],
   "noEntryReasons": {
-    "SS": "Independent since July 2011. Any trade may be filed under Sudan, which has entries every year."
+    "SS": {
+      "en": "Independent since July 2011. Any trade may be filed under Sudan, which has entries every year.",
+      "ar": "مستقلة منذ تموز 2011. وقد تكون أي تجارة معها مسجّلة باسم السودان، الذي له قيود كل سنة."
+    }
   },
   "extraNotes": {
-    "GP": "It is part of France, and later trade may be filed there.",
-    "MQ": "It is part of France, and later trade may be filed there.",
-    "RE": "It is part of France, and later trade may be filed there.",
-    "GF": "It is part of France, and later trade may be filed there."
+    "GP": {
+      "en": "It is part of France, and later trade may be filed there.",
+      "ar": "هي جزء من فرنسا، وقد تكون التجارة اللاحقة مسجّلة باسمها."
+    },
+    "MQ": {
+      "en": "It is part of France, and later trade may be filed there.",
+      "ar": "هي جزء من فرنسا، وقد تكون التجارة اللاحقة مسجّلة باسمها."
+    },
+    "RE": {
+      "en": "It is part of France, and later trade may be filed there.",
+      "ar": "هي جزء من فرنسا، وقد تكون التجارة اللاحقة مسجّلة باسمها."
+    },
+    "GF": {
+      "en": "It is part of France, and later trade may be filed there.",
+      "ar": "هي جزء من فرنسا، وقد تكون التجارة اللاحقة مسجّلة باسمها."
+    }
+  },
+  "statusesAr": {
+    "UN member state": "دولة عضو في الأمم المتحدة",
+    "Disputed territory": "إقليم متنازع عليه",
+    "Australian external territory": "إقليم خارجي أسترالي",
+    "Norwegian territory": "إقليم نرويجي",
+    "Spanish city in North Africa": "مدينة إسبانية في شمال أفريقيا",
+    "French overseas territory": "إقليم فرنسي ما وراء البحار",
+    "British overseas territory": "إقليم بريطاني ما وراء البحار",
+    "French overseas region": "منطقة فرنسية ما وراء البحار",
+    "British Crown dependency": "تابعة للتاج البريطاني",
+    "No country owns it": "لا تملكه أي دولة",
+    "Self-governing, in free association with New Zealand": "تتمتع بالحكم الذاتي، في ارتباط حر مع نيوزيلندا",
+    "Self-governing territory of Denmark": "إقليم يتمتع بالحكم الذاتي تابع للدنمارك",
+    "Holy See, UN observer state": "الكرسي الرسولي، دولة مراقبة في الأمم المتحدة",
+    "US territory": "إقليم أمريكي",
+    "Partly recognised state": "دولة معترف بها جزئياً",
+    "Former Dutch territory, dissolved in 2010": "إقليم هولندي سابق، حُلّ عام 2010",
+    "Country within the Kingdom of the Netherlands": "بلد ضمن مملكة هولندا"
   }
 }

@@ -6,6 +6,7 @@ import { useCustomsData } from '../state/CustomsDataContext';
 import { ColorDot } from './ColorDot';
 import { Flag } from './Flag';
 import './SearchBox.css';
+import { t } from '../i18n';
 
 /**
  * A text box with suggestions.
@@ -76,7 +77,7 @@ function SearchBox({ placeholder, selectedLabel, search, onSelect, onClear }) {
           ))}
           {!results.length && (
             <p className="note search-box__empty">
-              No match. Try a shorter word, such as “wheat”, or a code.
+              {t('search.noMatch')}
             </p>
           )}
         </div>
@@ -95,7 +96,7 @@ export function CountrySearch({ countryId, onChange }) {
     }));
   return (
     <SearchBox
-      placeholder="All partners. Type a country"
+      placeholder={t('search.partners')}
       selectedLabel={countryId == null ? '' : countryById.get(countryId).name}
       search={search}
       onSelect={onChange}
@@ -111,11 +112,11 @@ export function GoodSearch({ hsCode, onChange }) {
       key: code,
       icon: <ColorDot color={kindOfGood(code).color} />,
       label: data.goods.plainName(code),
-      detail: `HS ${formatHsCode(code)}`,
+      detail: t('common.hsCode', { code: formatHsCode(code) }),
     }));
   return (
     <SearchBox
-      placeholder="All goods. Type a name or HS code"
+      placeholder={t('search.goods')}
       selectedLabel={hsCode ? data.goods.labelOf(hsCode) : ''}
       search={search}
       onSelect={onChange}

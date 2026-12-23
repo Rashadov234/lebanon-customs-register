@@ -10,7 +10,7 @@ import {
   HS_LEVELS,
   PARTIAL_YEAR,
 } from '../../lib/constants';
-import { formatList, formatNumber } from '../../lib/format';
+import { formatList, formatNumber, formatYear } from '../../lib/format';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
 import { RegisterCards } from './RegisterCards';
@@ -18,15 +18,16 @@ import { RegisterTable } from './RegisterTable';
 import { createRowNames, sortRows } from './registerRows';
 import { useRegisterRows } from './useRegisterRows';
 import './RegisterPage.css';
+import { t } from '../../i18n';
 
 const VIEW_OPTIONS = [
   ...HS_LEVELS.map((level) => ({ value: level, label: `HS${level}` })),
-  { value: REGISTER_VIEWS.PARTNERS, label: 'Partners' },
-  { value: REGISTER_VIEWS.YEARS, label: 'Years' },
+  { value: REGISTER_VIEWS.PARTNERS, label: t('register.view.partners') },
+  { value: REGISTER_VIEWS.YEARS, label: t('register.view.years') },
 ];
 const LAYOUT_OPTIONS = [
-  { value: 'cards', label: 'Cards' },
-  { value: 'table', label: 'Table' },
+  { value: 'cards', label: t('register.layout.cards') },
+  { value: 'table', label: t('register.layout.table') },
 ];
 const ROWS_PER_PAGE = { cards: 60, table: 100 };
 
@@ -34,13 +35,13 @@ const ROWS_PER_PAGE = { cards: 60, table: 100 };
 function levelCounts({ headings, tariffLines, goods }) {
   const chapterCount = new Set(headings.map(({ code }) => code.slice(0, 2))).size;
   const counts = [
-    `${formatNumber(chapterCount)} chapters`,
-    `${formatNumber(headings.length)} headings`,
+    t('register.count.chapters', { count: formatNumber(chapterCount) }),
+    t('register.count.headings', { count: formatNumber(headings.length) }),
   ];
   if (tariffLines.length) {
     counts.push(
-      `${formatNumber(goods.subheadingNames.size)} subheadings`,
-      `${formatNumber(tariffLines.length)} tariff lines`,
+      t('register.count.subheadings', { count: formatNumber(goods.subheadingNames.size) }),
+      t('register.count.lines', { count: formatNumber(tariffLines.length) }),
     );
   }
   return formatList(counts);
@@ -51,16 +52,15 @@ function coverageNote({ rowCount, isDetailed, year }) {
   const firstYear = isDetailed ? FIRST_DETAILED_YEAR : FIRST_YEAR;
   const isTooEarly = isDetailed && year && year < FIRST_DETAILED_YEAR;
   const showsOneYear = year && !isTooEarly;
-  const oneYear = year === PARTIAL_YEAR ? `${year} (partial)` : year;
-  const period = showsOneYear ? oneYear : `${firstYear}–${PARTIAL_YEAR}`;
+  const period = showsOneYear ? formatYear(year) : `${firstYear}–${PARTIAL_YEAR}`;
 
-  let explanation = `Weights start in ${FIRST_DETAILED_YEAR}.`;
+  let explanation = t('register.weightsStart', { year: FIRST_DETAILED_YEAR });
   if (isTooEarly) {
-    explanation = `The portal has no figures this fine before ${FIRST_DETAILED_YEAR}. Pick a later year.`;
+    explanation = t('register.tooEarly', { year: FIRST_DETAILED_YEAR });
   } else if (isDetailed) {
-    explanation = `This detail starts in ${FIRST_DETAILED_YEAR}.`;
+    explanation = t('register.detailStarts', { year: FIRST_DETAILED_YEAR });
   }
-  return `${formatNumber(rowCount)} rows, ${period}. ${explanation}`;
+  return t('register.coverage', { rows: formatNumber(rowCount), period, explanation });
 }
 
 function Pagination({ page, pageCount, onChange }) {
@@ -73,18 +73,16 @@ function Pagination({ page, pageCount, onChange }) {
         disabled={page === 0}
         onClick={() => onChange(page - 1)}
       >
-        Previous
+        {t('register.previous')}
       </button>
-      <span>
-        {page + 1} of {pageCount}
-      </span>
+      <span>{t('register.pageOf', { page: page + 1, count: pageCount })}</span>
       <button
         type="button"
         className="pill"
         disabled={page === pageCount - 1}
         onClick={() => onChange(page + 1)}
       >
-        Next
+        {t('register.next')}
       </button>
     </div>
   );
@@ -140,15 +138,14 @@ export function RegisterPage() {
   const Rows = layout === 'cards' ? RegisterCards : RegisterTable;
   return (
     <main className="container page-view">
-      <PageHeader title="The full register">
-        Every record on the portal: {levelCounts(data)}, for every partner and every year. Pick a
-        level, then narrow it by partner, good or year.
+      <PageHeader title={t('register.title')}>
+        {t('register.lede', { counts: levelCounts(data) })}
       </PageHeader>
       <div className="card" id="register-card">
         <div className="split-row register__controls">
           <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={changeView} />
           <div className="split-row">
-            <span className="note">Show as</span>
+            <span className="note">{t('register.showAs')}</span>
             <SegmentedControl
               options={LAYOUT_OPTIONS}
               value={layout}
@@ -169,7 +166,7 @@ export function RegisterPage() {
             }}
           />
           <button type="button" className="pill register__clear" onClick={clearFilters}>
-            Clear
+            {t('register.clear')}
           </button>
         </div>
         {sortedRows ? (

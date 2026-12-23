@@ -14,6 +14,7 @@ import { amountOf, countryIdOf, hsCodeAtLevel, rankTotals } from '../../lib/reco
 import { useCustomsData } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './YearHighlights.css';
+import { t } from '../../i18n';
 
 const toHeading = hsCodeAtLevel(4);
 
@@ -49,23 +50,23 @@ function findHighlights({ countryRecords, headingRecords }, year, metric) {
   const format = (amount) => formatAmount(amount, metric);
 
   const highlights = [
-    { title: 'Largest supplier', countryId: supplier.key, text: format(supplier.total) },
-    { title: 'Largest customer', countryId: customer.key, text: format(customer.total) },
-    { title: 'Most imported good', hsCode: imported.key, text: format(imported.total) },
-    { title: 'Most exported good', hsCode: exported.key, text: format(exported.total) },
+    { title: t('highlights.largestSupplier'), countryId: supplier.key, text: format(supplier.total) },
+    { title: t('highlights.largestCustomer'), countryId: customer.key, text: format(customer.total) },
+    { title: t('highlights.mostImported'), hsCode: imported.key, text: format(imported.total) },
+    { title: t('highlights.mostExported'), hsCode: exported.key, text: format(exported.total) },
   ];
   if (canCompare(year)) {
     const { rise, fall } = findLargestChanges(headingRecords, year, metric);
     highlights.push(
       {
-        title: 'Biggest rise in imports',
+        title: t('highlights.biggestRise'),
         hsCode: rise[0],
-        text: `+${format(rise[1])} on ${year - 1}`,
+        text: t('highlights.rise', { amount: format(rise[1]), year: year - 1 }),
       },
       {
-        title: 'Biggest fall in imports',
+        title: t('highlights.biggestFall'),
         hsCode: fall[0],
-        text: `−${format(-fall[1])} on ${year - 1}`,
+        text: t('highlights.fall', { amount: format(-fall[1]), year: year - 1 }),
       },
     );
   }
@@ -113,20 +114,16 @@ export function YearHighlights({ year, metric }) {
         <h3>{formatYear(year)}</h3>
         <span className="stats">
           <span>
-            In <b>{formatAmount(imports, metric)}</b>
+            {t('common.in')} <b>{formatAmount(imports, metric)}</b>
           </span>
           <span>
-            Out <b>{formatAmount(exports, metric)}</b>
+            {t('common.out')} <b>{formatAmount(exports, metric)}</b>
           </span>
-          {metric === METRICS.WEIGHT ? (
-            <span>
-              <b>{ratio}</b> tonnes in for each one out
-            </span>
-          ) : (
-            <span>
-              <b>${ratio}</b> in for each $1 out
-            </span>
-          )}
+          <span>
+            {t(metric === METRICS.WEIGHT ? 'highlights.ratio.weight' : 'highlights.ratio.value', {
+              ratio,
+            })}
+          </span>
         </span>
       </div>
       {/* The key deals the cards out again for each year. */}

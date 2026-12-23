@@ -1,10 +1,16 @@
 const MAX_COUNTRIES = 20;
 const MAX_GOODS = 90;
 
+/** Finds partners by name, in the page's language or in English. Best match first. */
 export function searchCountries(query, countries) {
   const text = query.trim().toLowerCase();
   if (!text) return [];
-  const position = (country) => country.name.toLowerCase().indexOf(text);
+  const positionIn = (name) => name.toLowerCase().indexOf(text);
+  const position = (country) => {
+    const positions = [positionIn(country.name), positionIn(country.englishName)];
+    const found = positions.filter((at) => at >= 0);
+    return found.length ? Math.min(...found) : -1;
+  };
   return countries
     .filter((country) => position(country) >= 0)
     .sort((a, b) => position(a) - position(b))
@@ -20,7 +26,9 @@ export function searchGoods(query, { chapters, headings, tariffLines, goods }) {
 
   const matches = (code, name, description = '') =>
     isCode ? code.startsWith(digits) : `${name} ${description}`.toLowerCase().includes(text);
-  const isMatch = (good) => matches(good.code, good.name, good.description);
+  // English names are searched too, so that an Arabic page still finds "wheat"
+  const isMatch = (good) =>
+    matches(good.code, `${good.name} ${good.englishName ?? ''}`, good.description);
 
   const found = [
     ...chapters.filter(isMatch),

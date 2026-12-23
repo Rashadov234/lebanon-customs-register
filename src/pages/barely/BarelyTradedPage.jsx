@@ -15,19 +15,20 @@ import { useCustomsData } from '../../state/CustomsDataContext';
 import { PlaceCard } from './PlaceCard';
 import { LEFT_OUT, SIZE_BANDS } from './places';
 import './BarelyTradedPage.css';
+import { t } from '../../i18n';
 
 const PLACE_COLORS = { state: COLORS.imports, territory: COLORS.amber, noEntry: COLORS.ink };
 
 const PLACE_LEGEND = [
-  { label: 'State', color: PLACE_COLORS.state },
-  { label: 'Territory', color: PLACE_COLORS.territory },
-  { label: 'No entry', color: PLACE_COLORS.noEntry },
+  { label: t('barely.legend.state'), color: PLACE_COLORS.state },
+  { label: t('barely.legend.territory'), color: PLACE_COLORS.territory },
+  { label: t('barely.legend.noEntry'), color: PLACE_COLORS.noEntry },
 ];
 
 const SHOW_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'states', label: 'States' },
-  { value: 'territories', label: 'Territories' },
+  { value: 'all', label: t('barely.show.all') },
+  { value: 'states', label: t('barely.show.states') },
+  { value: 'territories', label: t('barely.show.territories') },
 ];
 
 const totalOf = ({ imports, exports }) => imports + exports;
@@ -66,7 +67,7 @@ function SizeBand({ title, places, selected, onSelect }) {
 
 const LeftOutNotes = () => (
   <>
-    <h3 className="barely__heading">Left out after checking</h3>
+    <h3 className="barely__heading">{t('barely.leftOut')}</h3>
     <div className="card barely__left-out">
       {LEFT_OUT.map(({ title, reason }) => (
         <Fragment key={title}>
@@ -76,10 +77,7 @@ const LeftOutNotes = () => (
       ))}
     </div>
     <p className="note barely__method">
-      Totals are added up from the portal’s full register, year by year, and leave out{' '}
-      {PARTIAL_YEAR}, which is partial. The portal’s own page uses an older summary, so some of its
-      figures differ; where they do, the card for that place gives both. Exports from{' '}
-      {FIRST_DETAILED_YEAR} leave out re-exports.
+      {t('barely.method', { partialYear: PARTIAL_YEAR, detailedYear: FIRST_DETAILED_YEAR })}
     </p>
   </>
 );
@@ -108,12 +106,19 @@ export function BarelyTradedPage() {
 
   return (
     <main className="container page-view">
-      <PageHeader title="Barely any trade">
-        {traded.length} places traded less than $1M with Lebanon between {FIRST_YEAR} and{' '}
-        {LAST_FULL_YEAR}: {stateCount} states and {traded.length - stateCount} territories.{' '}
+      <PageHeader title={t('barely.title')}>
+        {t('barely.lede', {
+          traded: traded.length,
+          from: FIRST_YEAR,
+          to: LAST_FULL_YEAR,
+          states: stateCount,
+          territories: traded.length - stateCount,
+        })}{' '}
         {untraded.length > 0 &&
-          `${formatList(untraded)} ${untraded.length > 1 ? 'have' : 'has'} no entry at all. `}
-        They are grouped by size below. Click one to open it.
+          `${t(untraded.length > 1 ? 'barely.untradedMany' : 'barely.untradedOne', {
+            names: formatList(untraded),
+          })} `}
+        {t('barely.grouped')}
       </PageHeader>
       <div className="card">
         <div className="split-row barely__controls">

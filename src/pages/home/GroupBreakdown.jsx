@@ -11,6 +11,7 @@ import { countryIdOf, hsCodeAtLevel, periodLabel, rankTotals } from '../../lib/r
 import { useCustomsData, usePartnerHeadings } from '../../state/CustomsDataContext';
 import { useExplorer } from '../../state/ExplorerContext';
 import './GroupBreakdown.css';
+import { t } from '../../i18n';
 
 const INITIAL_COUNT = 16;
 
@@ -38,7 +39,8 @@ export function GroupBreakdown({ node, onClose }) {
   const half = Math.ceil(shown.length / 2);
   const columns = [shown.slice(0, half), shown.slice(half)].filter((column) => column.length);
 
-  const memberNoun = node.id === NOT_A_COUNTRY ? 'register lines' : 'partners';
+  let countKey = 'partners.groupChapters';
+  if (isRegion) countKey = node.id === NOT_A_COUNTRY ? 'partners.groupLines' : 'partners.groupPartners';
   const Bars = isRegion ? CountryBars : GoodBars;
   const select = (key) => openDetail(isRegion ? { countryId: key } : { hsCode: key });
 
@@ -52,8 +54,10 @@ export function GroupBreakdown({ node, onClose }) {
       />
       <p className="stats">
         <span>
-          {totals.length} {isRegion ? memberNoun : 'chapters'},{' '}
-          {periodLabel(filters, FIRST_DETAILED_YEAR)}
+          {t(countKey, {
+            count: totals.length,
+            period: periodLabel(filters, FIRST_DETAILED_YEAR),
+          })}
         </span>
       </p>
       <div className="two-columns">
@@ -71,7 +75,7 @@ export function GroupBreakdown({ node, onClose }) {
       </div>
       {totals.length > shown.length && (
         <button type="button" className="text-button" onClick={() => setShowsAll(true)}>
-          Show all {totals.length}
+          {t('partners.showAll', { count: totals.length })}
         </button>
       )}
     </div>

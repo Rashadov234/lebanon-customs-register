@@ -9,6 +9,7 @@ import { formatAmount } from '../../lib/format';
 import { REGISTER_VIEWS, useExplorer } from '../../state/ExplorerContext';
 import { GroupBreakdown } from './GroupBreakdown';
 import './FlowSelectionDetails.css';
+import { t } from '../../i18n';
 
 /** A card under the diagram that scrolls into view when it opens. */
 function DetailsCard({ children }) {
@@ -50,17 +51,16 @@ function OthersCard({ node, goodsLevel, onClose }) {
   return (
     <DetailsCard>
       <DetailHeader
-        title={`${node.label}, together`}
+        title={t('partners.othersTitle', { label: node.label })}
         amount={formatAmount(node.total, filters.metric)}
         onClose={onClose}
       />
       <p className="note flow-details__text">
-        The diagram shows the ten largest {isPartners ? 'partners' : 'goods'} on their own and adds
-        up the rest here. The register lists every one of them.
+        {t(isPartners ? 'partners.othersPartners' : 'partners.othersGoods')}
       </p>
       <div className="actions">
         <button type="button" className="pill" onClick={openRegister}>
-          Open in the register
+          {t('common.openInRegister')}
         </button>
       </div>
     </DetailsCard>

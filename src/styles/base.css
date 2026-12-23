@@ -16,6 +16,23 @@ body {
   font: 16px/1.6 Cairo, system-ui, sans-serif;
 }
 
+/*
+ * Charts keep their layout in Arabic. In right-to-left text an SVG "start" anchor is the right
+ * edge, so the anchors swap to keep every label on the side it was drawn for.
+ */
+[dir='rtl'] svg text[text-anchor='start'] {
+  text-anchor: end;
+}
+
+[dir='rtl'] svg text[text-anchor='end'] {
+  text-anchor: start;
+}
+
+/* Spaced-out letters break the joins between Arabic letters. */
+[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+
 h1,
 h2,
 h3,

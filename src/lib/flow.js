@@ -5,6 +5,7 @@
 import { COLORS, GOOD_KINDS, NOT_A_COUNTRY, REGION_COLORS } from './constants';
 import { kindOfGood } from './goods';
 import { countryIdOf, hsCodeAtLevel, rankTotals } from './records';
+import { t } from '../i18n';
 
 const LARGEST_SHOWN = 10;
 
@@ -35,7 +36,7 @@ function partnerNodeFinder({ partnerView, rankedCountries, countryById, countryC
     };
   }
   const largest = new Set(rankedCountries.slice(0, LARGEST_SHOWN).map(({ key }) => key));
-  const othersLabel = `${rankedCountries.length - largest.size} others`;
+  const othersLabel = t('partners.others', { count: rankedCountries.length - largest.size });
   return (countryId) =>
     largest.has(countryId)
       ? createNode(NODE_TYPES.COUNTRY, countryId, countryById.get(countryId).name, countryColor)
@@ -54,7 +55,7 @@ function goodNodeFinder({ goodsView, rankedGoods, goods }) {
     };
   }
   const largest = new Set(rankedGoods.slice(0, LARGEST_SHOWN).map(({ key }) => key));
-  const othersLabel = `${rankedGoods.length - largest.size} others`;
+  const othersLabel = t('partners.others', { count: rankedGoods.length - largest.size });
   // HS6 and HS8 names are long, so the diagram uses the short form: "Cars (8703.23)"
   const nameOf = goodsView > 4 ? goods.shortNameOf : goods.nameOf;
   return (code) =>

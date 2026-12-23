@@ -1,3 +1,4 @@
+import { isArabic, t } from '../i18n';
 import { GOOD_KINDS } from './constants';
 import { formatHsCode } from './format';
 
@@ -45,22 +46,28 @@ export function createGoodsCatalog({ chapters, headings, tariffLines }) {
   const tariffLineNames = new Map(tariffLines.map((line) => [line.code, line.name]));
 
   const headingNameOf = (hsCode) => headingByCode.get(hsCode.slice(0, 4))?.name ?? '';
+  // HS6 and HS8 names exist only in English, so their heading prefix stays in English too
+  const englishHeadingOf = (hsCode) => {
+    const heading = headingByCode.get(hsCode.slice(0, 4));
+    return heading?.englishName ?? heading?.name ?? '';
+  };
 
   /** HS6 and HS8 names start with their heading when they are vague: "Cars: other, used" */
   function detailedName(hsCode) {
     const names = hsCode.length === 6 ? subheadingNames : tariffLineNames;
     const ownName = cleanTariffName(names.get(hsCode));
-    const headingName = headingNameOf(hsCode);
-    if (!ownName) return headingName;
+    if (!ownName) return headingNameOf(hsCode);
     if (!NEEDS_CONTEXT.test(ownName) && ownName.length >= 9) return ownName;
-    return `${headingName}: ${ownName[0].toLowerCase()}${ownName.slice(1)}`;
+    return `${englishHeadingOf(hsCode)}: ${ownName[0].toLowerCase()}${ownName.slice(1)}`;
   }
 
   /** Name without a code. */
   function plainName(hsCode) {
-    if (hsCode.length === 2) return chapterByCode.get(hsCode)?.name ?? `Chapter ${hsCode}`;
+    if (hsCode.length === 2) {
+      return chapterByCode.get(hsCode)?.name ?? t('common.chapter', { code: hsCode });
+    }
     if (hsCode.length === 4) {
-      return headingByCode.get(hsCode)?.name || `HS ${formatHsCode(hsCode)}`;
+      return headingByCode.get(hsCode)?.name || t('common.hsCode', { code: formatHsCode(hsCode) });
     }
     return detailedName(hsCode);
   }
@@ -79,12 +86,27 @@ export function createGoodsCatalog({ chapters, headings, tariffLines }) {
   const labelOf = (hsCode) =>
     hsCode.length > 4 ? shortNameOf(hsCode) : `${plainName(hsCode)} (${formatHsCode(hsCode)})`;
 
-  /** The official customs description, when it says more than the name. */
+  /** The official customs description, when it says more than the name. English only. */
   function descriptionOf(hsCode) {
+    if (isArabic) return null;
     const source = hsCode.length === 2 ? chapterByCode : headingByCode;
     const description = source.get(hsCode)?.description;
     return description && description !== plainName(hsCode) ? description : null;
   }
 
-  return { plainName, nameOf, shortNameOf, labelOf, descriptionOf, subheadingNames };
+  /** The English name of a chapter or heading, so that searches in English work in Arabic too. */
+  function englishNameOf(hsCode) {
+    const source = hsCode.length === 2 ? chapterByCode : headingByCode;
+    return source.get(hsCode)?.englishName ?? '';
+  }
+
+  return {
+    plainName,
+    nameOf,
+    shortNameOf,
+    labelOf,
+    descriptionOf,
+    englishNameOf,
+    subheadingNames,
+  };
 }

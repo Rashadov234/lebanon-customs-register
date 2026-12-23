@@ -18,6 +18,12 @@ A **year row** is `[year, imports, exports, importsKg, exportsKg]`. Weights are 
 | `map-shapes.json`    | place on the map        | `iso2`, `name`, `path` (SVG path, or null for tiny places), `center` |
 | `barely-traded.json` | place under $1M         | Totals for 2011–2025 and notes; see below                         |
 
+## Arabic pages only
+
+| File                  | Contents                                                                      |
+| --------------------- | ----------------------------------------------------------------------------- |
+| `ar/goods-names.json` | `{ "chapters": { code: name }, "headings": { code: name } }`: Arabic names of all 98 HS2 chapters and 1,215 HS4 headings. Short everyday names, not the official customs wording |
+
 ## Loaded later
 
 | File                            | Contents                                                             |

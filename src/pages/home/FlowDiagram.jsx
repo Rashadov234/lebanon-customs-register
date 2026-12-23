@@ -5,6 +5,7 @@ import { COLORS } from '../../lib/constants';
 import { bandPath, wrapLabel } from '../../lib/flow';
 import { formatAmount, formatPercent } from '../../lib/format';
 import './FlowDiagram.css';
+import { t } from '../../i18n';
 
 const ANIMATION_MS = 700;
 
@@ -170,7 +171,7 @@ function LebanonBlock({ layout, amount }) {
           transform={`translate(${width / 2 + 6} ${height / 2}) rotate(-90)`}
           textAnchor="middle"
         >
-          Lebanon {amount}
+          {t('common.lebanon')} {amount}
         </text>
       ) : (
         <text
@@ -179,7 +180,7 @@ function LebanonBlock({ layout, amount }) {
           y={height / 2 - 4}
           textAnchor="middle"
         >
-          Lebanon
+          {t('common.lebanon')}
           <tspan className="flow-diagram__lebanon-amount" x={width / 2} dy="26">
             {amount}
           </tspan>
@@ -232,7 +233,7 @@ export function FlowDiagram({ layout, total, metric, onSelect }) {
       viewBox={`0 0 ${width} ${height}`}
       style={{ height }}
       role="group"
-      aria-label="Flow of trade between partners, Lebanon and kinds of goods"
+      aria-label={t('partners.diagramLabel')}
     >
       <Bands bands={bands} tooltipFor={tooltipFor} onSelect={onSelect} />
       {left.map(renderNode(true))}

@@ -4,7 +4,6 @@ import { SegmentedControl } from '../../components/SegmentedControl';
 import { SECTIONS } from '../../hooks/useHashRoute';
 import {
   COLORS,
-  DIRECTION_TEXT,
   FIRST_DETAILED_YEAR,
   GOOD_KINDS,
   METRICS,
@@ -18,7 +17,7 @@ import {
   leadingPartner,
   mainCounterparts,
 } from '../../lib/flow';
-import { formatAmount, formatPercent } from '../../lib/format';
+import { formatAmount, formatList, formatPercent } from '../../lib/format';
 import { periodLabel } from '../../lib/records';
 import { useElementWidth } from '../../hooks/useElementWidth';
 import {
@@ -30,13 +29,14 @@ import { useExplorer } from '../../state/ExplorerContext';
 import { FlowDiagram } from './FlowDiagram';
 import { FlowSelectionDetails } from './FlowSelectionDetails';
 import './PartnersSection.css';
+import { isArabic, t } from '../../i18n';
 
 const PARTNER_VIEWS = [
-  { value: 'regions', label: 'Regions' },
-  { value: 'countries', label: 'Countries' },
+  { value: 'regions', label: t('partners.view.regions') },
+  { value: 'countries', label: t('partners.view.countries') },
 ];
 const GOODS_VIEWS = [
-  { value: GOODS_KINDS_VIEW, label: 'All' },
+  { value: GOODS_KINDS_VIEW, label: t('partners.view.all') },
   { value: 2, label: 'HS2' },
   { value: 4, label: 'HS4' },
   { value: 6, label: 'HS6' },
@@ -46,44 +46,45 @@ const GOODS_VIEWS = [
 /** HS6 and HS8 need the full register; the other views use partner x HS4 totals. */
 const needsFullRegister = (goodsView) => goodsView !== GOODS_KINDS_VIEW && goodsView > 4;
 
-const LEADER_SENTENCE = {
-  imports: { verb: 'supplies', whole: 'what Lebanon buys' },
-  exports: { verb: 'takes', whole: 'what Lebanon sells' },
-  both: { verb: 'accounts for', whole: 'all trade' },
-};
-
 const KIND_LEGEND = GOOD_KINDS.map(({ name, color }) => ({ label: name, color }));
 
 function headline(flow, { direction, metric }) {
-  if (!flow) return 'What flows through Lebanon';
-  if (!flow.total) return 'No records for this choice';
+  if (!flow) return t('partners.headline.loading');
+  if (!flow.total) return t('common.noRecords');
   const leader = leadingPartner(flow);
-  const { verb, whole } = LEADER_SENTENCE[direction];
-  const share = formatPercent(leader.total, flow.total);
-  const suffix = metric === METRICS.WEIGHT ? ', by weight' : '';
-  return `${leader.label} ${verb} ${share} of ${whole}${suffix}`;
+  return t(`partners.headline.${direction}`, {
+    leader: leader.label,
+    share: formatPercent(leader.total, flow.total),
+    suffix: metric === METRICS.WEIGHT ? t('partners.headline.byWeight') : '',
+  });
 }
 
 /** Names the largest single flow, for example "fuels & minerals from Europe". */
 function LargestFlow({ flow, filters }) {
   const { partner, good, amount } = largestLink(flow, flow.links);
   if (!amount) return null;
-  const { preposition } = DIRECTION_TEXT[filters.direction];
-  const partnerName = partner.label.replace(/^(Middle|United)/, 'the $1');
-  return `The largest flow of all is ${good.label.toLowerCase()} ${preposition} ${partnerName}, at ${formatAmount(amount, filters.metric)}.`;
+  // English reads "fuels from the United States"; Arabic names need no change
+  const partnerName = isArabic ? partner.label : partner.label.replace(/^(Middle|United)/, 'the $1');
+  return t(`partners.largest.${filters.direction}`, {
+    good: isArabic ? good.label : good.label.toLowerCase(),
+    partner: partnerName,
+    amount: formatAmount(amount, filters.metric),
+  });
 }
 
 /** Describes the selected band. Its details open in the card under the diagram. */
 function SelectionSummary({ selected, traced, metric }) {
   const main = mainCounterparts(traced)
     .slice(0, 2)
-    .map(({ node, amount }) => `${node.label} (${formatPercent(amount, selected.total)})`);
-  return (
-    <span>
-      {selected.label}: {formatAmount(selected.total, metric)}
-      {main.length > 0 && `, mostly ${main.join(' and ')}`}.
-    </span>
-  );
+    .map(({ node, amount }) =>
+      t('partners.share', { name: node.label, share: formatPercent(amount, selected.total) }),
+    );
+  const values = {
+    label: selected.label,
+    amount: formatAmount(selected.total, metric),
+    main: formatList(main),
+  };
+  return <span>{t(main.length ? 'partners.selectionMostly' : 'partners.selection', values)}</span>;
 }
 
 /** "Partners": what flows from each partner, through Lebanon, to each kind of good. */
@@ -136,8 +137,8 @@ export function PartnersSection() {
   function renderFinding() {
     if (!flow) {
       return needsFullRegister(goodsView)
-        ? `Fetching the full register for HS${goodsView}, about 5 MB…`
-        : 'Fetching the register…';
+        ? t('partners.loadingFull', { level: goodsView })
+        : t('common.loading');
     }
     if (!flow.total) return null;
     if (!selected) return <LargestFlow flow={flow} filters={filters} />;
@@ -150,16 +151,12 @@ export function PartnersSection() {
     <section className="section" id={SECTIONS.PARTNERS}>
       <h2>{headline(flow, filters)}</h2>
       <p className="lede">
-        {flow && (
-          <>
-            {formatAmount(flow.total, filters.metric)}{' '}
-            {DIRECTION_TEXT[filters.direction].flowVerb}, {periodLabel(filters, FIRST_DETAILED_YEAR)}
-            .{' '}
-          </>
-        )}
-        Bands are as thick as the trade they carry: partners on the left, goods on the right, by kind
-        or at any HS level from chapter (HS2) to tariff line (HS8). Click any band to trace it
-        through to the other side and open its details below; close them to see everything again.
+        {flow &&
+          `${t(`partners.total.${filters.direction}`, {
+            amount: formatAmount(flow.total, filters.metric),
+            period: periodLabel(filters, FIRST_DETAILED_YEAR),
+          })} `}
+        {t('partners.lede')}
       </p>
       <div className="card">
         <div className="split-row flow-views">

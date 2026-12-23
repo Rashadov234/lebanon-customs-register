@@ -1,36 +1,51 @@
+import { t } from '../i18n';
 import { METRICS, PARTIAL_YEAR } from './constants';
 
 /** 1234567 -> "1,234,567" */
 export const formatNumber = (value) => Math.round(value).toLocaleString('en');
 
-function formatDollars(dollars) {
-  if (dollars >= 1e9) return `$${(dollars / 1e9).toFixed(1)}B`;
-  if (dollars >= 1e6) return `$${(dollars / 1e6).toFixed(1)}M`;
-  if (dollars >= 1e3) return `$${(dollars / 1e3).toFixed(1)}K`;
-  return `$${Math.round(dollars)}`;
+/** An amount split into a number and its unit: 21.9e9 dollars -> { number: 21.9, unit: 'billion' } */
+function splitDollars(dollars) {
+  if (dollars >= 1e9) return { number: dollars / 1e9, unit: 'billion', decimals: 1 };
+  if (dollars >= 1e6) return { number: dollars / 1e6, unit: 'million', decimals: 1 };
+  if (dollars >= 1e3) return { number: dollars / 1e3, unit: 'thousand', decimals: 1 };
+  return { number: dollars, unit: 'one', decimals: 0 };
 }
 
-function formatWeight(kilograms) {
+function splitWeight(kilograms) {
   const tonnes = kilograms / 1000;
-  if (tonnes >= 1e6) return `${(tonnes / 1e6).toFixed(1)} Mt`;
-  if (tonnes >= 1e3) return `${(tonnes / 1e3).toFixed(1)} kt`;
-  if (tonnes >= 1) return `${formatNumber(tonnes)} t`;
-  return `${Math.round(kilograms)} kg`;
+  if (tonnes >= 1e6) return { number: tonnes / 1e6, unit: 'megatonne', decimals: 1 };
+  if (tonnes >= 1e3) return { number: tonnes / 1e3, unit: 'kilotonne', decimals: 1 };
+  if (tonnes >= 1) return { number: tonnes, unit: 'tonne', decimals: 0, isGrouped: true };
+  return { number: kilograms, unit: 'kilogram', decimals: 0 };
 }
+
+/** Puts a number and its unit together in this page's language: "$21.9B" or "$21.9 مليار". */
+function joinAmount({ number, unit, decimals, isGrouped }, metric) {
+  const digits = isGrouped ? formatNumber(number) : number.toFixed(decimals);
+  const key = metric === METRICS.WEIGHT ? 'amount.weight.' : 'amount.dollars.';
+  return t(key + unit, { number: digits });
+}
+
+const splitAmount = (amount, metric) =>
+  metric === METRICS.WEIGHT ? splitWeight(amount) : splitDollars(amount);
 
 /** Short amount for reading: "$21.9B" or "4.1 Mt". */
 export const formatAmount = (amount, metric = METRICS.VALUE) =>
-  metric === METRICS.WEIGHT ? formatWeight(amount) : formatDollars(amount);
+  joinAmount(splitAmount(amount, metric), metric);
 
 /** Like formatAmount, without a trailing ".0": "$5B". For round numbers such as map key steps. */
-export const formatRoundAmount = (amount, metric) => formatAmount(amount, metric).replace('.0', '');
+export function formatRoundAmount(amount, metric) {
+  const parts = splitAmount(amount, metric);
+  const isWhole = Number.isInteger(Number(parts.number.toFixed(parts.decimals)));
+  return joinAmount({ ...parts, decimals: isWhole ? 0 : parts.decimals }, metric);
+}
 
 /** Chart labels drop the decimal from 10K, 10M or 10 kt up, so that they fit above a column. */
 export function formatChartLabel(amount, metric) {
-  const label = formatAmount(amount, metric);
-  const [, currency, digits, unit] = label.match(/^(\$?)([\d.]+)(.*)$/) ?? [];
-  const canRound = ['K', 'M', ' kt'].includes(unit) && Number(digits) >= 10;
-  return canRound ? `${currency}${Math.round(Number(digits))}${unit}` : label;
+  const parts = splitAmount(amount, metric);
+  const canRound = ['thousand', 'million', 'kilotonne'].includes(parts.unit) && parts.number >= 10;
+  return joinAmount(canRound ? { ...parts, number: Math.round(parts.number), decimals: 0 } : parts, metric);
 }
 
 /** Share of a total: "26%", "<1%", or "–" when there is no total. */
@@ -49,11 +64,15 @@ export function formatHsCode(code) {
   return groups.filter(Boolean).join('.');
 }
 
-export const formatYear = (year) => (year === PARTIAL_YEAR ? `${year} (partial)` : String(year));
+/** "2026 (partial)" for the year that is not over, else just the year. */
+export const formatYear = (year) =>
+  year === PARTIAL_YEAR ? t('year.partial', { year }) : String(year);
 
 export const truncate = (text, maxLength) =>
   text.length > maxLength ? `${text.slice(0, maxLength - 1).trim()}…` : text;
 
-/** ["a", "b", "c"] -> "a, b and c" */
+/** ["a", "b", "c"] -> "a, b and c" (in Arabic "a، b وc") */
 export const formatList = (items) =>
-  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
+  items.length > 1
+    ? `${items.slice(0, -1).join(t('list.separator'))}${t('list.lastSeparator')}${items.at(-1)}`
+    : (items[0] ?? '');

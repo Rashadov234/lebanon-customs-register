@@ -5,6 +5,7 @@ import { formatAmount, formatChartLabel, formatYear } from '../lib/format';
 import { amountOf, fillYears } from '../lib/records';
 import { useTooltip } from './Tooltip';
 import './YearColumns.css';
+import { t } from '../i18n';
 
 const MIN_WIDTH = 640; // narrower screens scroll sideways
 const LARGEST_COLUMN = 250;
@@ -117,16 +118,16 @@ function YearColumn({ entry, layout, metric, isSelected, isDimmed, onSelect }) {
       className={isSelected ? 'year-columns__year--on' : ''}
       tabIndex="0"
       role="button"
-      aria-label={`${year}: in ${cameIn}, out ${wentOut}`}
+      aria-label={t('trend.columnLabel', { year, in: cameIn, out: wentOut })}
       onClick={() => onSelect?.(year)}
       onKeyDown={handleKeyDown}
       {...tooltip(
         <>
           {formatYear(year)}
           <br />
-          In {cameIn}
+          {t('common.in')} {cameIn}
           <br />
-          Out {wentOut}
+          {t('common.out')} {wentOut}
         </>,
       )}
     >
@@ -204,7 +205,7 @@ export function YearColumns({ records, firstYear, metric, selectedYear = null, o
         <svg
           viewBox={`0 0 ${layout.width} ${layout.height}`}
           role="group"
-          aria-label="Imports above the line and exports below it, by year"
+          aria-label={t('trend.chartLabel')}
         >
           <Ribbons layout={layout} />
           {layout.years.map((entry) => (

@@ -7,6 +7,7 @@ import { useExplorer } from '../state/ExplorerContext';
 import { ColorDot } from './ColorDot';
 import { Flag } from './Flag';
 import './BarList.css';
+import { t } from '../i18n';
 
 const MORE_AT_ONCE = 200;
 
@@ -37,7 +38,9 @@ function Bars({ rows, maxTotal, onSelect }) {
  */
 function ExpandableBars({ rows, initialCount, canExpand = true, maxTotal, onSelect }) {
   const [count, setCount] = useState(initialCount);
-  if (!rows.length) return <p className="note bar-list__empty">Nothing recorded for this choice.</p>;
+  if (!rows.length) {
+    return <p className="note bar-list__empty">{t('common.nothingRecorded')}</p>;
+  }
 
   const hiddenCount = rows.length - count;
   return (
@@ -53,7 +56,10 @@ function ExpandableBars({ rows, initialCount, canExpand = true, maxTotal, onSele
           className="text-button"
           onClick={() => setCount(count + MORE_AT_ONCE)}
         >
-          Show {Math.min(MORE_AT_ONCE, hiddenCount)} more of {formatNumber(rows.length)}
+          {t('common.showMore', {
+            count: Math.min(MORE_AT_ONCE, hiddenCount),
+            total: formatNumber(rows.length),
+          })}
         </button>
       )}
     </>

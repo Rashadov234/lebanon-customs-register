@@ -8,12 +8,19 @@
 
 .drawer aside {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset-block: 0;
+  inset-inline: auto 0;
   width: min(500px, 100%);
   overflow: auto;
   padding: 22px 22px 34px;
   background: #fff;
   box-shadow: -10px 0 40px rgb(16 24 40 / 0.14);
+}
+
+/* In Arabic the drawer comes in from the left. */
+[dir='rtl'] .drawer aside {
+  --drawer-offset: -60px;
+  box-shadow: 10px 0 40px rgb(16 24 40 / 0.14);
   animation: drawer-slide 0.4s var(--ease);
 }
 
@@ -25,7 +32,7 @@
 
 @keyframes drawer-slide {
   from {
-    transform: translateX(60px);
+    transform: translateX(var(--drawer-offset, 60px));
     opacity: 0;
   }
 }

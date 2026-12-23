@@ -4,6 +4,7 @@ import { CountryDetails } from './CountryDetails';
 import { GoodDetails } from './GoodDetails';
 import { PairDetails } from './PairDetails';
 import './DetailDrawer.css';
+import { t } from '../i18n';
 
 function DrawerContents({ countryId, hsCode, onClose }) {
   const { openDetail } = useExplorer();
@@ -48,7 +49,7 @@ function Drawer({ countryId, hsCode, onClose }) {
   const closeOnBackdrop = (event) => event.target === event.currentTarget && onClose();
   return (
     <div className="drawer" onClick={closeOnBackdrop}>
-      <aside ref={panelRef} role="dialog" aria-modal="true" aria-label="Details" tabIndex="-1">
+      <aside ref={panelRef} role="dialog" aria-modal="true" aria-label={t('common.details')} tabIndex="-1">
         <DrawerContents countryId={countryId} hsCode={hsCode} onClose={onClose} />
       </aside>
     </div>

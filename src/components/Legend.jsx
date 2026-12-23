@@ -1,6 +1,7 @@
 import { COLORS, PARTIAL_YEAR } from '../lib/constants';
 import { ColorDot } from './ColorDot';
 import './Legend.css';
+import { t } from '../i18n';
 
 /** items: [{ label, color }]. An item without a color is plain text. */
 export const Legend = ({ items }) => (
@@ -15,7 +16,7 @@ export const Legend = ({ items }) => (
 );
 
 export const YEAR_COLUMNS_LEGEND = [
-  { label: 'Came in', color: COLORS.imports },
-  { label: 'Went out', color: COLORS.exports },
-  { label: `${PARTIAL_YEAR} is partial` },
+  { label: t('legend.cameIn'), color: COLORS.imports },
+  { label: t('legend.wentOut'), color: COLORS.exports },
+  { label: t('legend.partial', { year: PARTIAL_YEAR }) },
 ];
