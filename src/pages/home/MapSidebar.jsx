@@ -71,7 +71,6 @@ function CountrySummary({ countryId, hsCode, partners, onClose }) {
 /** The ranked partners, with a box to find one by name. Bars keep their size against the largest. */
 function PartnerList({ partners, hsCode, onSelectCountry }) {
   const { countryById } = useCustomsData();
-  const { filters } = useExplorer();
   const [query, setQuery] = useState('');
 
   const text = query.trim().toLowerCase();
@@ -91,11 +90,11 @@ function PartnerList({ partners, hsCode, onSelectCountry }) {
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      <h4>
-        {DIRECTION_TEXT[filters.direction].partnersHeading},{' '}
-        {periodLabel(filters, firstYearOf(filters, Boolean(hsCode)))}
-        {text && `: ${matches.length} of ${partners.length}`}
-      </h4>
+      {text && matches.length > 0 && (
+        <p className="note map-sidebar__count">
+          {matches.length} of {partners.length} partners
+        </p>
+      )}
       {matches.length ? (
         <CountryBars
           key={`${hsCode}|${text}`}
