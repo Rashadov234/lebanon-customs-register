@@ -7,17 +7,6 @@ import { amountOf } from './records';
 
 const IMPORTS_OF = (metric) => ({ direction: DIRECTIONS.IMPORTS, metric });
 
-/** How many dollars of imports there are for each dollar of exports, over every year. */
-export function importsPerExport(yearRecords) {
-  const sumOf = (direction) =>
-    yearRecords.reduce(
-      (sum, record) => sum + amountOf(record, { direction, metric: METRICS.VALUE }),
-      0,
-    );
-  const exports = sumOf(DIRECTIONS.EXPORTS);
-  return exports ? sumOf(DIRECTIONS.IMPORTS) / exports : 0;
-}
-
 /**
  * The steepest one-year fall in imports among complete years, and the first later year that got
  * back above the year before the fall. Returns null when imports never fell.

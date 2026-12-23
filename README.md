@@ -88,8 +88,8 @@ Each component keeps its styles in a CSS file of the same name beside it.
 | Notes and size groups on "Barely any trade" | `src/data/barely-traded-notes.json`           |
 | The figures                        | `public/data` (see its README)                         |
 
-No figure is written into the code. Sentences that quote one, such as the home page headline, the
-"Trace a trend" title and the register introduction, work it out from the data
+No figure is written into the code. Sentences that quote one, such as the page links on the home page,
+the "Trace a trend" title and the register introduction, work it out from the data
 (`src/lib/facts.js`), so they stay right when the data files change.
 
 ## Reference data

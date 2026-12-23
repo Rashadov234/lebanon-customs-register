@@ -1,6 +1,5 @@
 import { PAGES } from '../../hooks/useHashRoute';
 import { FIRST_YEAR, LAST_FULL_YEAR, PARTIAL_YEAR } from '../../lib/constants';
-import { importsPerExport } from '../../lib/facts';
 import { useCustomsData } from '../../state/CustomsDataContext';
 import './HomeHero.css';
 
@@ -43,16 +42,11 @@ const pageLinks = (data) => [
 
 export function HomeHero() {
   const data = useCustomsData();
-  const ratio = data.isReady ? Math.round(importsPerExport(data.yearRecords)) : null;
   return (
     <header className="home-hero">
       <div className="container">
         <div className="home-hero__text">
-          <h1>
-            {ratio
-              ? `For every $1 Lebanon sells abroad, it buys $${ratio}`
-              : 'What Lebanon buys and sells abroad'}
-          </h1>
+          <h1>Customs &amp; Foreign Trade</h1>
         </div>
         <nav className="page-links" aria-label="Pages">
           {pageLinks(data).map(({ target, title, text, color }) => (
