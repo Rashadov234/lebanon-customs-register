@@ -47,19 +47,24 @@ export function HomeHero() {
   return (
     <header className="home-hero">
       <div className="container">
-        <h1>
-          {ratio
-            ? `For every $1 Lebanon sells abroad, it buys $${ratio}`
-            : 'What Lebanon buys and sells abroad'}
-        </h1>
+        <div className="home-hero__text">
+          <h1>
+            {ratio
+              ? `For every $1 Lebanon sells abroad, it buys $${ratio}`
+              : 'What Lebanon buys and sells abroad'}
+          </h1>
+        </div>
         <nav className="page-links" aria-label="Pages">
           {pageLinks(data).map(({ target, title, text, color }) => (
-            <a key={target} href={`#${target}`} style={{ '--strip-color': color }}>
-              <span>
-                <b>{title}</b>
-                <small>{text}</small>
-              </span>
-              <span className="page-links__open">Open page</span>
+            <a
+              key={target}
+              className="page-link"
+              href={`#${target}`}
+              style={{ '--strip-color': color }}
+            >
+              <b>{title}</b>
+              <span>{text}</span>
+              <span className="page-link__open">Open page</span>
             </a>
           ))}
         </nav>
