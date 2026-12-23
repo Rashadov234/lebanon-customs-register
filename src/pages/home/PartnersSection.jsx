@@ -36,7 +36,7 @@ const PARTNER_VIEWS = [
   { value: 'countries', label: 'Countries' },
 ];
 const GOODS_VIEWS = [
-  { value: GOODS_KINDS_VIEW, label: 'Kinds' },
+  { value: GOODS_KINDS_VIEW, label: 'All' },
   { value: 2, label: 'HS2' },
   { value: 4, label: 'HS4' },
   { value: 6, label: 'HS6' },
